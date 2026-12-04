@@ -1,0 +1,25 @@
+{
+  "image_id": "SAMPLE_01",
+  "image_path": "data/images/SAMPLE_01.png",
+  "seed": 42,
+  "difficulty": "easy",
+  "canvas_size": [400, 400],
+  "objects": [
+    {
+      "id": 1,
+      "type": "circle",
+      "color": "red",
+      "center": [125, 200],
+      "size": 110,
+      "bbox": [70, 145, 180, 255]
+    },
+    {
+      "id": 2,
+      "type": "square",
+      "color": "blue",
+      "center": [280, 200],
+      "size": 115,
+      "bbox": [222, 142, 338, 258]
+    }
+  ]
+}
