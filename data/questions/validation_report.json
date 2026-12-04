@@ -1,0 +1,68 @@
+import json
+from collections import Counter
+from pathlib import Path
+
+
+def generate_validation_report(
+    questions_dir: str = "data/questions",
+    report_path: str = "data/questions/validation_report.json",
+) -> None:
+    q_dir = Path(questions_dir)
+    files = sorted(
+        f for f in q_dir.glob("*.json")
+        if f.name not in {"validation_report.json"}
+    )
+
+    total_files = 0
+    total_questions = 0
+    by_difficulty = Counter()
+    by_category = Counter()
+    schema_errors = []
+
+    required_top_keys = {"image_id", "image_path", "questions"}
+    required_q_keys = {"question_id", "category", "difficulty", "question", "answer"}
+
+    for file_path in files:
+        with open(file_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+
+        total_files += 1
+        if not required_top_keys.issubset(data.keys()):
+            schema_errors.append(f"{file_path.name}: missing top-level keys")
+            continue
+
+        for q in data["questions"]:
+            if not required_q_keys.issubset(q.keys()):
+                schema_errors.append(f"{file_path.name}: malformed question entry")
+                continue
+            if q["answer"] != q["answer"].lower().strip():
+                schema_errors.append(f"{file_path.name} ({q['question_id']}): non-canonical answer '{q['answer']}'")
+
+            total_questions += 1
+            by_difficulty[q["difficulty"]] += 1
+            by_category[q["category"]] += 1
+
+    report = {
+        "total_dataset_files": total_files,
+        "total_verified_questions": total_questions,
+        "avg_questions_per_image": round(total_questions / total_files, 2) if total_files else 0,
+        "difficulty_breakdown": dict(sorted(by_difficulty.items())),
+        "category_breakdown": dict(sorted(by_category.items())),
+        "schema_errors": schema_errors,
+        "status": "PASS" if not schema_errors and total_files > 0 else "FAIL",
+    }
+
+    with open(report_path, "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2)
+
+    print("=== QUESTION ENGINE VALIDATION REPORT ===")
+    print(f"Files audited:      {report['total_dataset_files']}")
+    print(f"Verified questions: {report['total_verified_questions']} (avg {report['avg_questions_per_image']}/image)")
+    print(f"By difficulty:      {report['difficulty_breakdown']}")
+    print(f"By category:        {report['category_breakdown']}")
+    print(f"Status:             {report['status']}")
+    print(f"Saved report ->     {report_path}")
+
+
+if __name__ == "__main__":
+    generate_validation_report()
