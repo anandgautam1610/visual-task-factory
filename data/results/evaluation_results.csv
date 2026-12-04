@@ -1,0 +1,7 @@
+model,image_id,image_path,question_id,question,category,difficulty,expected,predicted,correct
+gemini-4-hydrogen,SAMPLE_01,data/images/SAMPLE_01.png,Q1,How many shapes are in the image?,counting,easy,2,2,True
+gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q1,How many shapes are in the image?,counting,easy,2,2,True
+gemini-3.5-flash,SAMPLE_01,data/images/SAMPLE_01.png,Q1,How many shapes are in the image?,counting,easy,2,2,True
+gemini-4-hydrogen,SAMPLE_01,data/images/SAMPLE_01.png,Q2,What color is the square?,color,easy,blue,blue,True
+gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q2,What color is the square?,color,easy,blue,blue,True
+gemini-3.5-flash,SAMPLE_01,data/images/SAMPLE_01.png,Q2,What color is the square?,color,easy,blue,blue,True

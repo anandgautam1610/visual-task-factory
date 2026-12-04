@@ -1,0 +1,20 @@
+{
+  "image_id": "SAMPLE_01",
+  "image_path": "data/images/SAMPLE_01.png",
+  "questions": [
+    {
+      "question_id": "Q1",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many shapes are in the image?",
+      "answer": "2"
+    },
+    {
+      "question_id": "Q2",
+      "category": "color",
+      "difficulty": "easy",
+      "question": "What color is the square?",
+      "answer": "blue"
+    }
+  ]
+}

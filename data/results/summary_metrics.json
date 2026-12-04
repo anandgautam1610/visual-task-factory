@@ -1,0 +1,106 @@
+{
+  "overall": {
+    "total": 6,
+    "correct": 6,
+    "accuracy": 1.0
+  },
+  "by_category": {
+    "color": {
+      "total": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    },
+    "counting": {
+      "total": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "total": 6,
+      "correct": 6,
+      "accuracy": 1.0
+    }
+  },
+  "by_model": {
+    "gemini-3.1-flash-lite": {
+      "overall": {
+        "total": 2,
+        "correct": 2,
+        "accuracy": 1.0
+      },
+      "by_category": {
+        "color": {
+          "total": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "counting": {
+          "total": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "total": 2,
+          "correct": 2,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "gemini-3.5-flash": {
+      "overall": {
+        "total": 2,
+        "correct": 2,
+        "accuracy": 1.0
+      },
+      "by_category": {
+        "color": {
+          "total": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "counting": {
+          "total": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "total": 2,
+          "correct": 2,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "gemini-4-hydrogen": {
+      "overall": {
+        "total": 2,
+        "correct": 2,
+        "accuracy": 1.0
+      },
+      "by_category": {
+        "color": {
+          "total": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "counting": {
+          "total": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "total": 2,
+          "correct": 2,
+          "accuracy": 1.0
+        }
+      }
+    }
+  }
+}
