@@ -1,0 +1,76 @@
+{
+  "image_id": "IMG_034",
+  "image_path": "data/images/IMG_034.png",
+  "questions": [
+    {
+      "question_id": "Q1",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many shapes are in the image?",
+      "answer": "4"
+    },
+    {
+      "question_id": "Q2",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many squares are present?",
+      "answer": "4"
+    },
+    {
+      "question_id": "Q3",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many blue squares are present?",
+      "answer": "2"
+    },
+    {
+      "question_id": "Q4",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many yellow squares are present?",
+      "answer": "2"
+    },
+    {
+      "question_id": "Q5",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is on the left?",
+      "answer": "square"
+    },
+    {
+      "question_id": "Q6",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What color is the object on the left?",
+      "answer": "yellow"
+    },
+    {
+      "question_id": "Q7",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is on the right?",
+      "answer": "square"
+    },
+    {
+      "question_id": "Q8",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is at the top?",
+      "answer": "square"
+    },
+    {
+      "question_id": "Q9",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is at the bottom?",
+      "answer": "square"
+    },
+    {
+      "question_id": "Q10",
+      "category": "logical",
+      "difficulty": "hard",
+      "question": "Is there a red square in the image?",
+      "answer": "no"
+    }
+  ]
+}
