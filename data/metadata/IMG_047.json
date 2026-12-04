@@ -1,0 +1,108 @@
+{
+    "image_id": "IMG_047",
+    "image_path": "data/images/IMG_047.png",
+    "seed": 89,
+    "difficulty": "medium",
+    "canvas_size": [
+        512,
+        512
+    ],
+    "objects": [
+        {
+            "id": 1,
+            "type": "triangle",
+            "color": "purple",
+            "center": [
+                102,
+                214
+            ],
+            "size": 43,
+            "bbox": [
+                81,
+                186,
+                124,
+                229
+            ]
+        },
+        {
+            "id": 2,
+            "type": "circle",
+            "color": "blue",
+            "center": [
+                204,
+                140
+            ],
+            "size": 48,
+            "bbox": [
+                181,
+                117,
+                229,
+                165
+            ]
+        },
+        {
+            "id": 3,
+            "type": "square",
+            "color": "purple",
+            "center": [
+                208,
+                76
+            ],
+            "size": 56,
+            "bbox": [
+                181,
+                49,
+                237,
+                105
+            ]
+        },
+        {
+            "id": 4,
+            "type": "triangle",
+            "color": "blue",
+            "center": [
+                351,
+                43
+            ],
+            "size": 49,
+            "bbox": [
+                327,
+                11,
+                376,
+                60
+            ]
+        },
+        {
+            "id": 5,
+            "type": "circle",
+            "color": "blue",
+            "center": [
+                272,
+                472
+            ],
+            "size": 53,
+            "bbox": [
+                246,
+                446,
+                299,
+                499
+            ]
+        },
+        {
+            "id": 6,
+            "type": "circle",
+            "color": "orange",
+            "center": [
+                275,
+                74
+            ],
+            "size": 45,
+            "bbox": [
+                253,
+                52,
+                298,
+                97
+            ]
+        }
+    ]
+}

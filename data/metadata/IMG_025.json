@@ -1,0 +1,60 @@
+{
+    "image_id": "IMG_025",
+    "image_path": "data/images/IMG_025.png",
+    "seed": 67,
+    "difficulty": "easy",
+    "canvas_size": [
+        512,
+        512
+    ],
+    "objects": [
+        {
+            "id": 1,
+            "type": "circle",
+            "color": "yellow",
+            "center": [
+                251,
+                175
+            ],
+            "size": 59,
+            "bbox": [
+                222,
+                146,
+                281,
+                205
+            ]
+        },
+        {
+            "id": 2,
+            "type": "triangle",
+            "color": "yellow",
+            "center": [
+                357,
+                191
+            ],
+            "size": 60,
+            "bbox": [
+                328,
+                152,
+                388,
+                212
+            ]
+        },
+        {
+            "id": 3,
+            "type": "circle",
+            "color": "purple",
+            "center": [
+                179,
+                49
+            ],
+            "size": 46,
+            "bbox": [
+                157,
+                27,
+                203,
+                73
+            ]
+        }
+    ]
+}

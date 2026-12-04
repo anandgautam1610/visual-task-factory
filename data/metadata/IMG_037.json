@@ -1,0 +1,60 @@
+{
+    "image_id": "IMG_037",
+    "image_path": "data/images/IMG_037.png",
+    "seed": 79,
+    "difficulty": "easy",
+    "canvas_size": [
+        512,
+        512
+    ],
+    "objects": [
+        {
+            "id": 1,
+            "type": "square",
+            "color": "green",
+            "center": [
+                124,
+                164
+            ],
+            "size": 64,
+            "bbox": [
+                93,
+                133,
+                157,
+                197
+            ]
+        },
+        {
+            "id": 2,
+            "type": "circle",
+            "color": "purple",
+            "center": [
+                296,
+                122
+            ],
+            "size": 67,
+            "bbox": [
+                263,
+                89,
+                330,
+                156
+            ]
+        },
+        {
+            "id": 3,
+            "type": "circle",
+            "color": "green",
+            "center": [
+                134,
+                88
+            ],
+            "size": 45,
+            "bbox": [
+                112,
+                66,
+                157,
+                111
+            ]
+        }
+    ]
+}

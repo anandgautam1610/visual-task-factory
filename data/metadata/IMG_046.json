@@ -1,0 +1,76 @@
+{
+    "image_id": "IMG_046",
+    "image_path": "data/images/IMG_046.png",
+    "seed": 88,
+    "difficulty": "easy",
+    "canvas_size": [
+        512,
+        512
+    ],
+    "objects": [
+        {
+            "id": 1,
+            "type": "circle",
+            "color": "green",
+            "center": [
+                140,
+                366
+            ],
+            "size": 73,
+            "bbox": [
+                104,
+                330,
+                177,
+                403
+            ]
+        },
+        {
+            "id": 2,
+            "type": "circle",
+            "color": "orange",
+            "center": [
+                400,
+                48
+            ],
+            "size": 69,
+            "bbox": [
+                366,
+                14,
+                435,
+                83
+            ]
+        },
+        {
+            "id": 3,
+            "type": "square",
+            "color": "purple",
+            "center": [
+                108,
+                153
+            ],
+            "size": 59,
+            "bbox": [
+                79,
+                124,
+                138,
+                183
+            ]
+        },
+        {
+            "id": 4,
+            "type": "circle",
+            "color": "purple",
+            "center": [
+                342,
+                122
+            ],
+            "size": 49,
+            "bbox": [
+                318,
+                98,
+                367,
+                147
+            ]
+        }
+    ]
+}
