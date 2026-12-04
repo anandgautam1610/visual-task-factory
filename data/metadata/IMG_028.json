@@ -1,0 +1,60 @@
+{
+    "image_id": "IMG_028",
+    "image_path": "data/images/IMG_028.png",
+    "seed": 70,
+    "difficulty": "easy",
+    "canvas_size": [
+        512,
+        512
+    ],
+    "objects": [
+        {
+            "id": 1,
+            "type": "square",
+            "color": "purple",
+            "center": [
+                269,
+                108
+            ],
+            "size": 59,
+            "bbox": [
+                240,
+                79,
+                299,
+                138
+            ]
+        },
+        {
+            "id": 2,
+            "type": "square",
+            "color": "red",
+            "center": [
+                453,
+                379
+            ],
+            "size": 49,
+            "bbox": [
+                429,
+                355,
+                478,
+                404
+            ]
+        },
+        {
+            "id": 3,
+            "type": "triangle",
+            "color": "orange",
+            "center": [
+                245,
+                455
+            ],
+            "size": 51,
+            "bbox": [
+                220,
+                422,
+                271,
+                473
+            ]
+        }
+    ]
+}

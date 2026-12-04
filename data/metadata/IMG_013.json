@@ -1,0 +1,60 @@
+{
+    "image_id": "IMG_013",
+    "image_path": "data/images/IMG_013.png",
+    "seed": 55,
+    "difficulty": "easy",
+    "canvas_size": [
+        512,
+        512
+    ],
+    "objects": [
+        {
+            "id": 1,
+            "type": "circle",
+            "color": "blue",
+            "center": [
+                197,
+                83
+            ],
+            "size": 68,
+            "bbox": [
+                164,
+                50,
+                232,
+                118
+            ]
+        },
+        {
+            "id": 2,
+            "type": "triangle",
+            "color": "blue",
+            "center": [
+                81,
+                225
+            ],
+            "size": 54,
+            "bbox": [
+                55,
+                190,
+                109,
+                244
+            ]
+        },
+        {
+            "id": 3,
+            "type": "triangle",
+            "color": "purple",
+            "center": [
+                315,
+                246
+            ],
+            "size": 60,
+            "bbox": [
+                286,
+                207,
+                346,
+                267
+            ]
+        }
+    ]
+}

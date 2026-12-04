@@ -1,0 +1,76 @@
+{
+    "image_id": "IMG_022",
+    "image_path": "data/images/IMG_022.png",
+    "seed": 64,
+    "difficulty": "easy",
+    "canvas_size": [
+        512,
+        512
+    ],
+    "objects": [
+        {
+            "id": 1,
+            "type": "circle",
+            "color": "purple",
+            "center": [
+                247,
+                315
+            ],
+            "size": 64,
+            "bbox": [
+                216,
+                284,
+                280,
+                348
+            ]
+        },
+        {
+            "id": 2,
+            "type": "triangle",
+            "color": "red",
+            "center": [
+                172,
+                403
+            ],
+            "size": 51,
+            "bbox": [
+                147,
+                370,
+                198,
+                421
+            ]
+        },
+        {
+            "id": 3,
+            "type": "triangle",
+            "color": "blue",
+            "center": [
+                462,
+                452
+            ],
+            "size": 67,
+            "bbox": [
+                429,
+                408,
+                496,
+                475
+            ]
+        },
+        {
+            "id": 4,
+            "type": "triangle",
+            "color": "blue",
+            "center": [
+                474,
+                253
+            ],
+            "size": 47,
+            "bbox": [
+                451,
+                223,
+                498,
+                270
+            ]
+        }
+    ]
+}

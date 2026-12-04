@@ -1,0 +1,60 @@
+{
+    "image_id": "IMG_001",
+    "image_path": "data/images/IMG_001.png",
+    "seed": 43,
+    "difficulty": "easy",
+    "canvas_size": [
+        512,
+        512
+    ],
+    "objects": [
+        {
+            "id": 1,
+            "type": "square",
+            "color": "purple",
+            "center": [
+                117,
+                280
+            ],
+            "size": 69,
+            "bbox": [
+                83,
+                246,
+                152,
+                315
+            ]
+        },
+        {
+            "id": 2,
+            "type": "square",
+            "color": "purple",
+            "center": [
+                448,
+                92
+            ],
+            "size": 67,
+            "bbox": [
+                415,
+                59,
+                482,
+                126
+            ]
+        },
+        {
+            "id": 3,
+            "type": "square",
+            "color": "orange",
+            "center": [
+                350,
+                48
+            ],
+            "size": 60,
+            "bbox": [
+                321,
+                19,
+                381,
+                79
+            ]
+        }
+    ]
+}

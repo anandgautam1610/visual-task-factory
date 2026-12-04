@@ -1,0 +1,172 @@
+{
+    "image_id": "IMG_048",
+    "image_path": "data/images/IMG_048.png",
+    "seed": 90,
+    "difficulty": "hard",
+    "canvas_size": [
+        512,
+        512
+    ],
+    "objects": [
+        {
+            "id": 1,
+            "type": "triangle",
+            "color": "red",
+            "center": [
+                366,
+                330
+            ],
+            "size": 40,
+            "bbox": [
+                347,
+                304,
+                387,
+                344
+            ]
+        },
+        {
+            "id": 2,
+            "type": "triangle",
+            "color": "green",
+            "center": [
+                213,
+                451
+            ],
+            "size": 45,
+            "bbox": [
+                191,
+                422,
+                236,
+                467
+            ]
+        },
+        {
+            "id": 3,
+            "type": "square",
+            "color": "orange",
+            "center": [
+                161,
+                276
+            ],
+            "size": 34,
+            "bbox": [
+                145,
+                260,
+                179,
+                294
+            ]
+        },
+        {
+            "id": 4,
+            "type": "square",
+            "color": "green",
+            "center": [
+                302,
+                397
+            ],
+            "size": 27,
+            "bbox": [
+                289,
+                384,
+                316,
+                411
+            ]
+        },
+        {
+            "id": 5,
+            "type": "circle",
+            "color": "red",
+            "center": [
+                357,
+                465
+            ],
+            "size": 46,
+            "bbox": [
+                335,
+                443,
+                381,
+                489
+            ]
+        },
+        {
+            "id": 6,
+            "type": "square",
+            "color": "green",
+            "center": [
+                443,
+                83
+            ],
+            "size": 39,
+            "bbox": [
+                424,
+                64,
+                463,
+                103
+            ]
+        },
+        {
+            "id": 7,
+            "type": "circle",
+            "color": "orange",
+            "center": [
+                303,
+                126
+            ],
+            "size": 49,
+            "bbox": [
+                279,
+                102,
+                328,
+                151
+            ]
+        },
+        {
+            "id": 8,
+            "type": "circle",
+            "color": "purple",
+            "center": [
+                35,
+                85
+            ],
+            "size": 27,
+            "bbox": [
+                22,
+                72,
+                49,
+                99
+            ]
+        },
+        {
+            "id": 9,
+            "type": "triangle",
+            "color": "green",
+            "center": [
+                142,
+                105
+            ],
+            "size": 49,
+            "bbox": [
+                118,
+                73,
+                167,
+                122
+            ]
+        },
+        {
+            "id": 10,
+            "type": "circle",
+            "color": "purple",
+            "center": [
+                66,
+                32
+            ],
+            "size": 38,
+            "bbox": [
+                48,
+                14,
+                86,
+                52
+            ]
+        }
+    ]
+}

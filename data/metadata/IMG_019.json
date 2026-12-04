@@ -1,0 +1,76 @@
+{
+    "image_id": "IMG_019",
+    "image_path": "data/images/IMG_019.png",
+    "seed": 61,
+    "difficulty": "easy",
+    "canvas_size": [
+        512,
+        512
+    ],
+    "objects": [
+        {
+            "id": 1,
+            "type": "circle",
+            "color": "orange",
+            "center": [
+                449,
+                199
+            ],
+            "size": 51,
+            "bbox": [
+                424,
+                174,
+                475,
+                225
+            ]
+        },
+        {
+            "id": 2,
+            "type": "square",
+            "color": "green",
+            "center": [
+                398,
+                58
+            ],
+            "size": 70,
+            "bbox": [
+                364,
+                24,
+                434,
+                94
+            ]
+        },
+        {
+            "id": 3,
+            "type": "square",
+            "color": "green",
+            "center": [
+                70,
+                244
+            ],
+            "size": 56,
+            "bbox": [
+                43,
+                217,
+                99,
+                273
+            ]
+        },
+        {
+            "id": 4,
+            "type": "square",
+            "color": "green",
+            "center": [
+                205,
+                357
+            ],
+            "size": 50,
+            "bbox": [
+                181,
+                333,
+                231,
+                383
+            ]
+        }
+    ]
+}

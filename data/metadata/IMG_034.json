@@ -1,0 +1,76 @@
+{
+    "image_id": "IMG_034",
+    "image_path": "data/images/IMG_034.png",
+    "seed": 76,
+    "difficulty": "easy",
+    "canvas_size": [
+        512,
+        512
+    ],
+    "objects": [
+        {
+            "id": 1,
+            "type": "square",
+            "color": "yellow",
+            "center": [
+                187,
+                62
+            ],
+            "size": 51,
+            "bbox": [
+                162,
+                37,
+                213,
+                88
+            ]
+        },
+        {
+            "id": 2,
+            "type": "square",
+            "color": "blue",
+            "center": [
+                190,
+                421
+            ],
+            "size": 54,
+            "bbox": [
+                164,
+                395,
+                218,
+                449
+            ]
+        },
+        {
+            "id": 3,
+            "type": "square",
+            "color": "yellow",
+            "center": [
+                77,
+                206
+            ],
+            "size": 52,
+            "bbox": [
+                52,
+                181,
+                104,
+                233
+            ]
+        },
+        {
+            "id": 4,
+            "type": "square",
+            "color": "blue",
+            "center": [
+                441,
+                309
+            ],
+            "size": 55,
+            "bbox": [
+                414,
+                282,
+                469,
+                337
+            ]
+        }
+    ]
+}

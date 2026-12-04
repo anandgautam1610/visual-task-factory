@@ -1,0 +1,60 @@
+{
+    "image_id": "IMG_007",
+    "image_path": "data/images/IMG_007.png",
+    "seed": 49,
+    "difficulty": "easy",
+    "canvas_size": [
+        512,
+        512
+    ],
+    "objects": [
+        {
+            "id": 1,
+            "type": "square",
+            "color": "yellow",
+            "center": [
+                102,
+                211
+            ],
+            "size": 74,
+            "bbox": [
+                66,
+                175,
+                140,
+                249
+            ]
+        },
+        {
+            "id": 2,
+            "type": "triangle",
+            "color": "orange",
+            "center": [
+                69,
+                404
+            ],
+            "size": 70,
+            "bbox": [
+                35,
+                358,
+                105,
+                428
+            ]
+        },
+        {
+            "id": 3,
+            "type": "circle",
+            "color": "purple",
+            "center": [
+                411,
+                59
+            ],
+            "size": 53,
+            "bbox": [
+                385,
+                33,
+                438,
+                86
+            ]
+        }
+    ]
+}

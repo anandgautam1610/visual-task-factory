@@ -1,0 +1,124 @@
+{
+    "image_id": "IMG_023",
+    "image_path": "data/images/IMG_023.png",
+    "seed": 65,
+    "difficulty": "medium",
+    "canvas_size": [
+        512,
+        512
+    ],
+    "objects": [
+        {
+            "id": 1,
+            "type": "square",
+            "color": "green",
+            "center": [
+                467,
+                147
+            ],
+            "size": 51,
+            "bbox": [
+                442,
+                122,
+                493,
+                173
+            ]
+        },
+        {
+            "id": 2,
+            "type": "square",
+            "color": "yellow",
+            "center": [
+                261,
+                317
+            ],
+            "size": 51,
+            "bbox": [
+                236,
+                292,
+                287,
+                343
+            ]
+        },
+        {
+            "id": 3,
+            "type": "square",
+            "color": "purple",
+            "center": [
+                148,
+                69
+            ],
+            "size": 48,
+            "bbox": [
+                125,
+                46,
+                173,
+                94
+            ]
+        },
+        {
+            "id": 4,
+            "type": "triangle",
+            "color": "yellow",
+            "center": [
+                131,
+                373
+            ],
+            "size": 43,
+            "bbox": [
+                110,
+                345,
+                153,
+                388
+            ]
+        },
+        {
+            "id": 5,
+            "type": "square",
+            "color": "orange",
+            "center": [
+                61,
+                169
+            ],
+            "size": 57,
+            "bbox": [
+                33,
+                141,
+                90,
+                198
+            ]
+        },
+        {
+            "id": 6,
+            "type": "circle",
+            "color": "blue",
+            "center": [
+                412,
+                474
+            ],
+            "size": 51,
+            "bbox": [
+                387,
+                449,
+                438,
+                500
+            ]
+        },
+        {
+            "id": 7,
+            "type": "circle",
+            "color": "purple",
+            "center": [
+                207,
+                216
+            ],
+            "size": 38,
+            "bbox": [
+                189,
+                198,
+                227,
+                236
+            ]
+        }
+    ]
+}
