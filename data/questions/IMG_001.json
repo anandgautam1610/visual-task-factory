@@ -1,0 +1,90 @@
+{
+  "image_id": "IMG_001",
+  "image_path": "data/images/IMG_001.png",
+  "questions": [
+    {
+      "question_id": "Q1",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many shapes are in the image?",
+      "answer": "3"
+    },
+    {
+      "question_id": "Q2",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many squares are present?",
+      "answer": "3"
+    },
+    {
+      "question_id": "Q3",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many orange squares are present?",
+      "answer": "1"
+    },
+    {
+      "question_id": "Q4",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many purple squares are present?",
+      "answer": "2"
+    },
+    {
+      "question_id": "Q5",
+      "category": "shape",
+      "difficulty": "easy",
+      "question": "What shape is the orange object?",
+      "answer": "square"
+    },
+    {
+      "question_id": "Q6",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is on the left?",
+      "answer": "square"
+    },
+    {
+      "question_id": "Q7",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What color is the object on the left?",
+      "answer": "purple"
+    },
+    {
+      "question_id": "Q8",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is on the right?",
+      "answer": "square"
+    },
+    {
+      "question_id": "Q9",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is at the top?",
+      "answer": "square"
+    },
+    {
+      "question_id": "Q10",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is at the bottom?",
+      "answer": "square"
+    },
+    {
+      "question_id": "Q11",
+      "category": "logical",
+      "difficulty": "hard",
+      "question": "What shape is to the right of the orange square?",
+      "answer": "square"
+    },
+    {
+      "question_id": "Q12",
+      "category": "logical",
+      "difficulty": "hard",
+      "question": "Is there a red square in the image?",
+      "answer": "no"
+    }
+  ]
+}
