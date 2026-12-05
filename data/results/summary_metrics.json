@@ -1,104 +1,224 @@
 {
   "overall": {
-    "total": 6,
-    "correct": 6,
-    "accuracy": 1.0
+    "total": 1582,
+    "correct": 1273,
+    "accuracy": 0.8047
   },
   "by_category": {
     "color": {
-      "total": 3,
-      "correct": 3,
-      "accuracy": 1.0
+      "total": 57,
+      "correct": 56,
+      "accuracy": 0.9825
     },
     "counting": {
-      "total": 3,
-      "correct": 3,
+      "total": 703,
+      "correct": 576,
+      "accuracy": 0.8193
+    },
+    "logical": {
+      "total": 328,
+      "correct": 187,
+      "accuracy": 0.5701
+    },
+    "shape": {
+      "total": 136,
+      "correct": 136,
       "accuracy": 1.0
+    },
+    "size": {
+      "total": 32,
+      "correct": 19,
+      "accuracy": 0.5938
+    },
+    "spatial": {
+      "total": 326,
+      "correct": 299,
+      "accuracy": 0.9172
     }
   },
   "by_difficulty": {
     "easy": {
-      "total": 6,
-      "correct": 6,
-      "accuracy": 1.0
+      "total": 896,
+      "correct": 768,
+      "accuracy": 0.8571
+    },
+    "hard": {
+      "total": 328,
+      "correct": 187,
+      "accuracy": 0.5701
+    },
+    "medium": {
+      "total": 358,
+      "correct": 318,
+      "accuracy": 0.8883
     }
   },
   "by_model": {
     "gemini-3.1-flash-lite": {
       "overall": {
-        "total": 2,
-        "correct": 2,
-        "accuracy": 1.0
+        "total": 530,
+        "correct": 462,
+        "accuracy": 0.8717
       },
       "by_category": {
         "color": {
-          "total": 1,
-          "correct": 1,
+          "total": 20,
+          "correct": 20,
           "accuracy": 1.0
         },
         "counting": {
-          "total": 1,
-          "correct": 1,
+          "total": 236,
+          "correct": 226,
+          "accuracy": 0.9576
+        },
+        "logical": {
+          "total": 110,
+          "correct": 60,
+          "accuracy": 0.5455
+        },
+        "shape": {
+          "total": 45,
+          "correct": 45,
           "accuracy": 1.0
+        },
+        "size": {
+          "total": 11,
+          "correct": 9,
+          "accuracy": 0.8182
+        },
+        "spatial": {
+          "total": 108,
+          "correct": 102,
+          "accuracy": 0.9444
         }
       },
       "by_difficulty": {
         "easy": {
-          "total": 2,
-          "correct": 2,
-          "accuracy": 1.0
+          "total": 301,
+          "correct": 291,
+          "accuracy": 0.9668
+        },
+        "hard": {
+          "total": 110,
+          "correct": 60,
+          "accuracy": 0.5455
+        },
+        "medium": {
+          "total": 119,
+          "correct": 111,
+          "accuracy": 0.9328
         }
       }
     },
-    "gemini-3.5-flash": {
+    "gemini-3.5-flash-lite": {
       "overall": {
-        "total": 2,
-        "correct": 2,
-        "accuracy": 1.0
+        "total": 533,
+        "correct": 454,
+        "accuracy": 0.8518
       },
       "by_category": {
         "color": {
-          "total": 1,
-          "correct": 1,
-          "accuracy": 1.0
+          "total": 20,
+          "correct": 19,
+          "accuracy": 0.95
         },
         "counting": {
-          "total": 1,
-          "correct": 1,
+          "total": 236,
+          "correct": 220,
+          "accuracy": 0.9322
+        },
+        "logical": {
+          "total": 111,
+          "correct": 61,
+          "accuracy": 0.5495
+        },
+        "shape": {
+          "total": 45,
+          "correct": 45,
           "accuracy": 1.0
+        },
+        "size": {
+          "total": 11,
+          "correct": 6,
+          "accuracy": 0.5455
+        },
+        "spatial": {
+          "total": 110,
+          "correct": 103,
+          "accuracy": 0.9364
         }
       },
       "by_difficulty": {
         "easy": {
-          "total": 2,
-          "correct": 2,
-          "accuracy": 1.0
+          "total": 301,
+          "correct": 284,
+          "accuracy": 0.9435
+        },
+        "hard": {
+          "total": 111,
+          "correct": 61,
+          "accuracy": 0.5495
+        },
+        "medium": {
+          "total": 121,
+          "correct": 109,
+          "accuracy": 0.9008
         }
       }
     },
-    "gemini-4-hydrogen": {
+    "qwen/qwen3.8-27b": {
       "overall": {
-        "total": 2,
-        "correct": 2,
-        "accuracy": 1.0
+        "total": 519,
+        "correct": 357,
+        "accuracy": 0.6879
       },
       "by_category": {
         "color": {
-          "total": 1,
-          "correct": 1,
+          "total": 17,
+          "correct": 17,
           "accuracy": 1.0
         },
         "counting": {
-          "total": 1,
-          "correct": 1,
+          "total": 231,
+          "correct": 130,
+          "accuracy": 0.5628
+        },
+        "logical": {
+          "total": 107,
+          "correct": 66,
+          "accuracy": 0.6168
+        },
+        "shape": {
+          "total": 46,
+          "correct": 46,
           "accuracy": 1.0
+        },
+        "size": {
+          "total": 10,
+          "correct": 4,
+          "accuracy": 0.4
+        },
+        "spatial": {
+          "total": 108,
+          "correct": 94,
+          "accuracy": 0.8704
         }
       },
       "by_difficulty": {
         "easy": {
-          "total": 2,
-          "correct": 2,
-          "accuracy": 1.0
+          "total": 294,
+          "correct": 193,
+          "accuracy": 0.6565
+        },
+        "hard": {
+          "total": 107,
+          "correct": 66,
+          "accuracy": 0.6168
+        },
+        "medium": {
+          "total": 118,
+          "correct": 98,
+          "accuracy": 0.8305
         }
       }
     }

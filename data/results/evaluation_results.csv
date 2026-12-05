@@ -1,7 +1,1583 @@
 model,image_id,image_path,question_id,question,category,difficulty,expected,predicted,correct
-gemini-4-hydrogen,SAMPLE_01,data/images/SAMPLE_01.png,Q1,How many shapes are in the image?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_001,data/images/IMG_001.png,Q1,How many shapes are in the image?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_001,data/images/IMG_001.png,Q1,How many shapes are in the image?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_001,data/images/IMG_001.png,Q2,How many squares are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_001,data/images/IMG_001.png,Q2,How many squares are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_001,data/images/IMG_001.png,Q3,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_001,data/images/IMG_001.png,Q3,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_001,data/images/IMG_001.png,Q4,How many purple squares are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_001,data/images/IMG_001.png,Q4,How many purple squares are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_001,data/images/IMG_001.png,Q5,What shape is the orange object?,shape,easy,square,square,True
+gemini-3.5-flash-lite,IMG_001,data/images/IMG_001.png,Q5,What shape is the orange object?,shape,easy,square,square,True
+gemini-3.1-flash-lite,IMG_001,data/images/IMG_001.png,Q6,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_001,data/images/IMG_001.png,Q6,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_001,data/images/IMG_001.png,Q7,What color is the object on the left?,spatial,medium,purple,purple,True
+gemini-3.5-flash-lite,IMG_001,data/images/IMG_001.png,Q7,What color is the object on the left?,spatial,medium,purple,purple,True
+gemini-3.1-flash-lite,IMG_001,data/images/IMG_001.png,Q8,What shape is on the right?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_001,data/images/IMG_001.png,Q8,What shape is on the right?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_001,data/images/IMG_001.png,Q9,What shape is at the top?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_001,data/images/IMG_001.png,Q9,What shape is at the top?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_001,data/images/IMG_001.png,Q10,What shape is at the bottom?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_001,data/images/IMG_001.png,Q10,What shape is at the bottom?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_001,data/images/IMG_001.png,Q11,What shape is to the right of the orange square?,logical,hard,square,square,True
+gemini-3.5-flash-lite,IMG_001,data/images/IMG_001.png,Q11,What shape is to the right of the orange square?,logical,hard,square,square,True
+gemini-3.1-flash-lite,IMG_001,data/images/IMG_001.png,Q12,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_001,data/images/IMG_001.png,Q12,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q1,How many shapes are in the image?,counting,easy,7,7,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q1,How many shapes are in the image?,counting,easy,7,7,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q2,How many circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q2,How many circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q3,How many squares are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q3,How many squares are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q5,How many blue squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q6,How many green squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q10,How many red circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q10,How many red circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q16,What shape is on the right?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q17,What shape is at the top?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q18,What shape is at the bottom?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q19,What shape is to the right of the orange triangle?,logical,hard,square,square,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q20,What shape is to the right of the orange square?,logical,hard,square,none,False
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q21,What shape is to the right of the green square?,logical,hard,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q22,What shape is to the right of the green triangle?,logical,hard,triangle,circle,False
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q23,What shape is to the right of the yellow triangle?,logical,hard,circle,circle,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q23,What shape is to the right of the yellow triangle?,logical,hard,circle,circle,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q24,Is there a red triangle in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q1,How many shapes are in the image?,counting,easy,11,12,False
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q3,How many squares are present?,counting,easy,4,4,True
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q4,How many triangles are present?,counting,easy,4,4,True
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q5,How many green circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q6,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q8,How many purple triangles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q10,How many red squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q12,How many yellow squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q13,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q17,What shape is at the bottom?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q18,What shape is to the right of the purple circle?,logical,hard,square,triangle,False
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q19,What shape is to the right of the red square?,logical,hard,triangle,none,False
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q20,What shape is to the right of the yellow triangle?,logical,hard,triangle,circle,False
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q21,What shape is to the right of the red circle?,logical,hard,circle,none,False
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q22,Is there a blue square in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q2,How many circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q3,How many squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q5,How many orange triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q6,How many red circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q7,How many red squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q8,What color is the circle?,color,easy,red,red,True
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q9,What color is the square?,color,easy,red,red,True
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q10,What color is the triangle?,color,easy,orange,yellow,False
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q12,Which object is larger?,size,medium,square,square,True
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q13,Which object is smaller?,size,medium,circle,triangle,False
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q15,What shape is at the top?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q18,Is there a red triangle in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q13,What shape is the orange object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q17,What shape is on the left?,spatial,medium,square,square,True
 gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q1,How many shapes are in the image?,counting,easy,2,2,True
-gemini-3.5-flash,SAMPLE_01,data/images/SAMPLE_01.png,Q1,How many shapes are in the image?,counting,easy,2,2,True
-gemini-4-hydrogen,SAMPLE_01,data/images/SAMPLE_01.png,Q2,What color is the square?,color,easy,blue,blue,True
-gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q2,What color is the square?,color,easy,blue,blue,True
-gemini-3.5-flash,SAMPLE_01,data/images/SAMPLE_01.png,Q2,What color is the square?,color,easy,blue,blue,True
+gemini-3.5-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q1,How many shapes are in the image?,counting,easy,2,2,True
+gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q2,How many circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q2,How many circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q3,How many squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q3,How many squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q4,How many blue squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q4,How many blue squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q5,How many red circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q5,How many red circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q6,What color is the circle?,color,easy,red,red,True
+gemini-3.5-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q6,What color is the circle?,color,easy,red,red,True
+gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q7,What color is the square?,color,easy,blue,blue,True
+gemini-3.5-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q7,What color is the square?,color,easy,blue,blue,True
+gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q8,What shape is the blue object?,shape,easy,square,square,True
+gemini-3.5-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q8,What shape is the blue object?,shape,easy,square,square,True
+gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q9,What shape is the red object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q9,What shape is the red object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q10,Which object is larger?,size,medium,square,square,True
+gemini-3.5-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q10,Which object is larger?,size,medium,square,square,True
+gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q11,Which object is smaller?,size,medium,circle,circle,True
+gemini-3.5-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q11,Which object is smaller?,size,medium,circle,equal,False
+gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q12,What shape is on the left?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q12,What shape is on the left?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q13,What color is the object on the left?,spatial,medium,red,red,True
+gemini-3.5-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q13,What color is the object on the left?,spatial,medium,red,red,True
+gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q14,What shape is on the right?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q14,What shape is on the right?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q15,What shape is to the right of the red circle?,logical,hard,square,square,True
+gemini-3.5-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q15,What shape is to the right of the red circle?,logical,hard,square,square,True
+gemini-3.1-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q16,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,SAMPLE_01,data/images/SAMPLE_01.png,Q16,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q4,How many triangles are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q4,How many triangles are present?,counting,easy,3,4,False
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q5,How many blue squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q6,How many green squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q7,How many green triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q7,How many green triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q8,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q8,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q9,How many orange triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q9,How many orange triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q11,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q11,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q12,What color is the circle?,color,easy,red,red,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q12,What color is the circle?,color,easy,red,red,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q13,What shape is the blue object?,shape,easy,square,square,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q13,What shape is the blue object?,shape,easy,square,square,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q14,What shape is the red object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q14,What shape is the red object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_002,data/images/IMG_002.png,Q15,What shape is the yellow object?,shape,easy,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q15,What shape is the yellow object?,shape,easy,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q16,What shape is on the right?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q17,What shape is at the top?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q18,What shape is at the bottom?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q19,What shape is to the right of the orange triangle?,logical,hard,square,square,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q20,What shape is to the right of the orange square?,logical,hard,square,triangle,False
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q21,What shape is to the right of the green square?,logical,hard,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q22,What shape is to the right of the green triangle?,logical,hard,triangle,circle,False
+gemini-3.5-flash-lite,IMG_002,data/images/IMG_002.png,Q24,Is there a red triangle in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q1,How many shapes are in the image?,counting,easy,11,10,False
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q2,How many circles are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q2,How many circles are present?,counting,easy,3,4,False
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q3,How many squares are present?,counting,easy,4,4,True
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q4,How many triangles are present?,counting,easy,4,4,True
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q5,How many green circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q6,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q7,How many purple squares are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q7,How many purple squares are present?,counting,easy,2,3,False
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q8,How many purple triangles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q9,How many red circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q9,How many red circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q10,How many red squares are present?,counting,easy,1,2,False
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q11,How many red triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q11,How many red triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q12,How many yellow squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q13,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q14,What shape is the green object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q14,What shape is the green object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q15,What shape is on the right?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q15,What shape is on the right?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q16,What shape is at the top?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_003,data/images/IMG_003.png,Q16,What shape is at the top?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q17,What shape is at the bottom?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q18,What shape is to the right of the purple circle?,logical,hard,square,triangle,False
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q19,What shape is to the right of the red square?,logical,hard,triangle,none,False
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q20,What shape is to the right of the yellow triangle?,logical,hard,triangle,circle,False
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q21,What shape is to the right of the red circle?,logical,hard,circle,none,False
+gemini-3.1-flash-lite,IMG_003,data/images/IMG_003.png,Q22,Is there a blue square in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q1,How many shapes are in the image?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q1,How many shapes are in the image?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q2,How many circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q3,How many squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q4,How many triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q4,How many triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q5,How many orange triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q6,How many red circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q7,How many red squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q8,What color is the circle?,color,easy,red,red,True
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q9,What color is the square?,color,easy,red,red,True
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q10,What color is the triangle?,color,easy,orange,orange,True
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q11,What shape is the orange object?,shape,easy,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q11,What shape is the orange object?,shape,easy,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q12,Which object is larger?,size,medium,square,square,True
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q13,Which object is smaller?,size,medium,circle,triangle,False
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q14,What shape is on the right?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q14,What shape is on the right?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q15,What shape is at the top?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q16,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q16,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q17,What shape is to the right of the red square?,logical,hard,circle,circle,True
+gemini-3.5-flash-lite,IMG_004,data/images/IMG_004.png,Q17,What shape is to the right of the red square?,logical,hard,circle,circle,True
+gemini-3.1-flash-lite,IMG_004,data/images/IMG_004.png,Q18,Is there a red triangle in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q1,How many shapes are in the image?,counting,easy,7,7,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q1,How many shapes are in the image?,counting,easy,7,7,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q2,How many circles are present?,counting,easy,4,4,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q2,How many circles are present?,counting,easy,4,4,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q3,How many squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q3,How many squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q4,How many triangles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q4,How many triangles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q5,How many blue circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q5,How many blue circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q6,How many green circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q6,How many green circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q7,How many green squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q7,How many green squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q8,How many orange circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q8,How many orange circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q9,How many red triangles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q9,How many red triangles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q10,How many yellow circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q10,How many yellow circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q11,What color is the square?,color,easy,green,green,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q11,What color is the square?,color,easy,green,green,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q12,What shape is the blue object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q12,What shape is the blue object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q13,What shape is the orange object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q14,What shape is the yellow object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q14,What shape is the yellow object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q15,What shape is on the left?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q15,What shape is on the left?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q16,What color is the object on the left?,spatial,medium,red,red,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q17,What shape is on the right?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q17,What shape is on the right?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q18,What shape is at the top?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q18,What shape is at the top?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q19,What shape is at the bottom?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q19,What shape is at the bottom?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q20,What shape is to the right of the green square?,logical,hard,circle,triangle,False
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q20,What shape is to the right of the green square?,logical,hard,circle,triangle,False
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q21,What shape is to the right of the yellow circle?,logical,hard,circle,circle,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q21,What shape is to the right of the yellow circle?,logical,hard,circle,circle,True
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q22,What shape is to the right of the green circle?,logical,hard,triangle,circle,False
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q22,What shape is to the right of the green circle?,logical,hard,triangle,circle,False
+gemini-3.1-flash-lite,IMG_005,data/images/IMG_005.png,Q23,Is there a red circle in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_005,data/images/IMG_005.png,Q23,Is there a red circle in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q1,How many shapes are in the image?,counting,easy,11,11,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q1,How many shapes are in the image?,counting,easy,11,10,False
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q2,How many circles are present?,counting,easy,5,4,False
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q2,How many circles are present?,counting,easy,5,5,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q3,How many squares are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q3,How many squares are present?,counting,easy,3,4,False
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q4,How many triangles are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q4,How many triangles are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q5,How many blue circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q5,How many blue circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q6,How many blue triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q6,How many blue triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q7,How many green squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q7,How many green squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q8,How many green triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q8,How many green triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q9,How many orange circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q9,How many orange circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q10,How many orange triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q12,How many purple squares are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q12,How many purple squares are present?,counting,easy,2,3,False
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q13,How many red circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q13,How many red circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q14,How many yellow circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q14,How many yellow circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q15,What shape is the red object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q15,What shape is the red object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q16,What shape is the yellow object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q16,What shape is the yellow object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q17,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q18,What color is the object on the left?,spatial,medium,green,green,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q18,What color is the object on the left?,spatial,medium,green,green,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q19,What shape is on the right?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q19,What shape is on the right?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q20,What shape is at the top?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q20,What shape is at the top?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q21,What shape is at the bottom?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q21,What shape is at the bottom?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q22,What shape is to the right of the green square?,logical,hard,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q22,What shape is to the right of the green square?,logical,hard,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q23,What shape is to the right of the yellow circle?,logical,hard,square,circle,False
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q23,What shape is to the right of the yellow circle?,logical,hard,square,circle,False
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q24,What shape is to the right of the purple circle?,logical,hard,square,circle,False
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q24,What shape is to the right of the purple circle?,logical,hard,square,circle,False
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q25,What shape is to the right of the red circle?,logical,hard,circle,circle,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q25,What shape is to the right of the red circle?,logical,hard,circle,circle,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q26,What shape is to the right of the orange circle?,logical,hard,circle,triangle,False
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q26,What shape is to the right of the orange circle?,logical,hard,circle,triangle,False
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q27,What shape is to the right of the blue circle?,logical,hard,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q27,What shape is to the right of the blue circle?,logical,hard,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q28,What shape is to the right of the blue triangle?,logical,hard,triangle,none,False
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q28,What shape is to the right of the blue triangle?,logical,hard,triangle,none,False
+gemini-3.1-flash-lite,IMG_006,data/images/IMG_006.png,Q29,Is there a red triangle in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_006,data/images/IMG_006.png,Q29,Is there a red triangle in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q1,How many shapes are in the image?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q1,How many shapes are in the image?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q2,How many circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q2,How many circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q3,How many squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q3,How many squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q4,How many triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q4,How many triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q5,How many orange triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q5,How many orange triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q6,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q6,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q7,How many yellow squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q7,How many yellow squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q8,What color is the circle?,color,easy,purple,purple,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q8,What color is the circle?,color,easy,purple,purple,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q9,What color is the square?,color,easy,yellow,yellow,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q9,What color is the square?,color,easy,yellow,yellow,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q10,What color is the triangle?,color,easy,orange,orange,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q10,What color is the triangle?,color,easy,orange,orange,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q11,What shape is the orange object?,shape,easy,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q11,What shape is the orange object?,shape,easy,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q12,What shape is the purple object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q12,What shape is the purple object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q13,What shape is the yellow object?,shape,easy,square,square,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q13,What shape is the yellow object?,shape,easy,square,square,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q14,Which object is larger?,size,medium,square,square,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q14,Which object is larger?,size,medium,square,square,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q15,Which object is smaller?,size,medium,circle,triangle,False
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q15,Which object is smaller?,size,medium,circle,triangle,False
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q16,What shape is on the left?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q16,What shape is on the left?,spatial,medium,triangle,square,False
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q17,What color is the object on the left?,spatial,medium,orange,orange,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q17,What color is the object on the left?,spatial,medium,orange,yellow,False
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q18,What shape is on the right?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q18,What shape is on the right?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q19,What shape is at the top?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q19,What shape is at the top?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q20,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q20,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q21,What shape is to the right of the orange triangle?,logical,hard,square,square,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q21,What shape is to the right of the orange triangle?,logical,hard,square,none,False
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q22,What shape is to the right of the yellow square?,logical,hard,circle,circle,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q22,What shape is to the right of the yellow square?,logical,hard,circle,circle,True
+gemini-3.1-flash-lite,IMG_007,data/images/IMG_007.png,Q23,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_007,data/images/IMG_007.png,Q23,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q1,How many shapes are in the image?,counting,easy,7,7,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q1,How many shapes are in the image?,counting,easy,7,7,True
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q2,How many circles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q2,How many circles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q3,How many squares are present?,counting,easy,4,3,False
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q3,How many squares are present?,counting,easy,4,3,False
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q4,How many triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q4,How many triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q5,How many green squares are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q5,How many green squares are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q6,How many green triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q6,How many green triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q7,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q7,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q8,How many purple squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q8,How many purple squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q9,How many red circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q9,How many red circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q10,How many red squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q10,How many red squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q11,What color is the triangle?,color,easy,green,green,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q11,What color is the triangle?,color,easy,green,green,True
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q12,Which object is larger?,size,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q12,Which object is larger?,size,medium,triangle,square,False
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q13,What shape is on the left?,spatial,medium,square,circle,False
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q13,What shape is on the left?,spatial,medium,square,circle,False
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q14,What color is the object on the left?,spatial,medium,purple,purple,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q14,What color is the object on the left?,spatial,medium,purple,purple,True
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q15,What shape is on the right?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q15,What shape is on the right?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q16,What shape is at the top?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q16,What shape is at the top?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q17,What shape is to the right of the purple square?,logical,hard,circle,square,False
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q17,What shape is to the right of the purple square?,logical,hard,circle,square,False
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q18,What shape is to the right of the purple circle?,logical,hard,square,square,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q18,What shape is to the right of the purple circle?,logical,hard,square,square,True
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q19,What shape is to the right of the red square?,logical,hard,square,square,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q19,What shape is to the right of the red square?,logical,hard,square,square,True
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q20,What shape is to the right of the red circle?,logical,hard,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q20,What shape is to the right of the red circle?,logical,hard,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_008,data/images/IMG_008.png,Q21,Is there a red triangle in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_008,data/images/IMG_008.png,Q21,Is there a red triangle in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q1,How many shapes are in the image?,counting,easy,10,11,False
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q1,How many shapes are in the image?,counting,easy,10,10,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q2,How many circles are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q2,How many circles are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q3,How many squares are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q3,How many squares are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q4,How many triangles are present?,counting,easy,4,4,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q4,How many triangles are present?,counting,easy,4,4,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q5,How many blue squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q5,How many blue squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q6,How many blue triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q6,How many blue triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q7,How many orange circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q7,How many orange circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q8,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q8,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q9,How many orange triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q9,How many orange triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q10,How many purple triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q10,How many purple triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q11,How many red circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q11,How many red circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q12,How many yellow circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q12,How many yellow circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q13,How many yellow squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q13,How many yellow squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q14,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q14,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q15,What shape is the purple object?,shape,easy,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q15,What shape is the purple object?,shape,easy,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q16,What shape is the red object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q16,What shape is the red object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q17,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q17,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q18,What color is the object on the left?,spatial,medium,blue,blue,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q18,What color is the object on the left?,spatial,medium,blue,blue,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q19,What shape is on the right?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q19,What shape is on the right?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q20,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q20,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q21,What shape is to the right of the blue square?,logical,hard,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q21,What shape is to the right of the blue square?,logical,hard,triangle,none,False
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q22,What shape is to the right of the orange triangle?,logical,hard,square,square,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q22,What shape is to the right of the orange triangle?,logical,hard,square,circle,False
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q23,What shape is to the right of the orange square?,logical,hard,square,circle,False
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q23,What shape is to the right of the orange square?,logical,hard,square,circle,False
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q24,What shape is to the right of the yellow square?,logical,hard,circle,triangle,False
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q24,What shape is to the right of the yellow square?,logical,hard,circle,triangle,False
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q25,What shape is to the right of the red circle?,logical,hard,triangle,circle,False
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q25,What shape is to the right of the red circle?,logical,hard,triangle,circle,False
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q26,What shape is to the right of the purple triangle?,logical,hard,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q26,What shape is to the right of the purple triangle?,logical,hard,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q27,What shape is to the right of the yellow triangle?,logical,hard,triangle,circle,False
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q27,What shape is to the right of the yellow triangle?,logical,hard,triangle,circle,False
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q28,What shape is to the right of the blue triangle?,logical,hard,circle,circle,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q28,What shape is to the right of the blue triangle?,logical,hard,circle,circle,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q29,What shape is to the right of the yellow circle?,logical,hard,circle,none,False
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q29,What shape is to the right of the yellow circle?,logical,hard,circle,circle,True
+gemini-3.1-flash-lite,IMG_009,data/images/IMG_009.png,Q30,Is there a red triangle in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_009,data/images/IMG_009.png,Q30,Is there a red triangle in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q1,How many shapes are in the image?,counting,easy,4,4,True
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q1,How many shapes are in the image?,counting,easy,4,4,True
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q2,How many circles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q2,How many circles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q3,How many squares are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q3,How many squares are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q4,How many blue squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q4,How many blue squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q5,How many orange circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q5,How many orange circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q6,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q6,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q7,How many red squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q7,How many red squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q8,What shape is the blue object?,shape,easy,square,square,True
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q8,What shape is the blue object?,shape,easy,square,square,True
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q9,What shape is the orange object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q9,What shape is the orange object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q10,What shape is the purple object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q10,What shape is the purple object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q11,What shape is the red object?,shape,easy,square,square,True
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q11,What shape is the red object?,shape,easy,square,square,True
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q12,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q12,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q13,What color is the object on the left?,spatial,medium,red,red,True
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q13,What color is the object on the left?,spatial,medium,red,red,True
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q14,What shape is on the right?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q14,What shape is on the right?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q15,What shape is at the bottom?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q15,What shape is at the bottom?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q16,What shape is to the right of the red square?,logical,hard,circle,circle,True
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q16,What shape is to the right of the red square?,logical,hard,circle,circle,True
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q17,What shape is to the right of the orange circle?,logical,hard,circle,square,False
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q17,What shape is to the right of the orange circle?,logical,hard,circle,square,False
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q18,What shape is to the right of the purple circle?,logical,hard,square,none,False
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q18,What shape is to the right of the purple circle?,logical,hard,square,none,False
+gemini-3.1-flash-lite,IMG_010,data/images/IMG_010.png,Q19,Is there a red circle in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_010,data/images/IMG_010.png,Q19,Is there a red circle in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q1,How many shapes are in the image?,counting,easy,8,8,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q1,How many shapes are in the image?,counting,easy,8,7,False
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q2,How many circles are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q2,How many circles are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q3,How many squares are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q3,How many squares are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q4,How many triangles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q4,How many triangles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q5,How many blue circles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q5,How many blue circles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q6,How many blue squares are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q6,How many blue squares are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q7,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q7,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q8,How many orange triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q8,How many orange triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q9,How many purple triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q9,How many purple triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q10,How many yellow circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q10,How many yellow circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q11,What shape is the purple object?,shape,easy,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q11,What shape is the purple object?,shape,easy,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q12,What shape is the yellow object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q12,What shape is the yellow object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q13,What shape is on the left?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q13,What shape is on the left?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q14,What color is the object on the left?,spatial,medium,purple,purple,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q14,What color is the object on the left?,spatial,medium,purple,purple,True
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q15,What shape is on the right?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q15,What shape is on the right?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q16,What shape is at the top?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q16,What shape is at the top?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q17,What shape is at the bottom?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q17,What shape is at the bottom?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q18,What shape is to the right of the purple triangle?,logical,hard,square,circle,False
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q18,What shape is to the right of the purple triangle?,logical,hard,square,circle,False
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q19,What shape is to the right of the orange square?,logical,hard,circle,circle,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q19,What shape is to the right of the orange square?,logical,hard,circle,none,False
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q20,What shape is to the right of the orange triangle?,logical,hard,square,none,False
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q20,What shape is to the right of the orange triangle?,logical,hard,square,none,False
+gemini-3.1-flash-lite,IMG_011,data/images/IMG_011.png,Q21,Is there a red circle in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_011,data/images/IMG_011.png,Q21,Is there a red circle in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q1,How many shapes are in the image?,counting,easy,10,10,True
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q1,How many shapes are in the image?,counting,easy,10,10,True
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q2,How many circles are present?,counting,easy,4,3,False
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q2,How many circles are present?,counting,easy,4,5,False
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q3,How many squares are present?,counting,easy,4,4,True
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q3,How many squares are present?,counting,easy,4,4,True
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q4,How many triangles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q4,How many triangles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q5,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q5,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q6,How many purple circles are present?,counting,easy,3,2,False
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q6,How many purple circles are present?,counting,easy,3,4,False
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q7,How many purple triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q7,How many purple triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q8,How many red squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q8,How many red squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q9,How many yellow circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q9,How many yellow circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q10,How many yellow squares are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q10,How many yellow squares are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q11,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q11,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q12,What shape is the orange object?,shape,easy,square,square,True
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q12,What shape is the orange object?,shape,easy,square,square,True
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q13,What shape is the red object?,shape,easy,square,square,True
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q13,What shape is the red object?,shape,easy,square,square,True
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q14,What shape is on the left?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q14,What shape is on the left?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q15,What color is the object on the left?,spatial,medium,yellow,yellow,True
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q16,What shape is on the right?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q17,What shape is at the top?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q17,What shape is at the top?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q18,What shape is to the right of the yellow circle?,logical,hard,circle,circle,True
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q18,What shape is to the right of the yellow circle?,logical,hard,circle,circle,True
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q19,What shape is to the right of the yellow triangle?,logical,hard,circle,none,False
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q19,What shape is to the right of the yellow triangle?,logical,hard,circle,none,False
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q20,What shape is to the right of the orange square?,logical,hard,square,circle,False
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q20,What shape is to the right of the orange square?,logical,hard,square,circle,False
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q21,What shape is to the right of the red square?,logical,hard,triangle,none,False
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q21,What shape is to the right of the red square?,logical,hard,triangle,none,False
+gemini-3.1-flash-lite,IMG_012,data/images/IMG_012.png,Q22,Is there a red triangle in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_012,data/images/IMG_012.png,Q22,Is there a red triangle in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_013,data/images/IMG_013.png,Q1,How many shapes are in the image?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_013,data/images/IMG_013.png,Q1,How many shapes are in the image?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_013,data/images/IMG_013.png,Q2,How many circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_013,data/images/IMG_013.png,Q2,How many circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_013,data/images/IMG_013.png,Q3,How many triangles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_013,data/images/IMG_013.png,Q3,How many triangles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_013,data/images/IMG_013.png,Q4,How many blue circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_013,data/images/IMG_013.png,Q4,How many blue circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_013,data/images/IMG_013.png,Q5,How many blue triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_013,data/images/IMG_013.png,Q5,How many blue triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_013,data/images/IMG_013.png,Q6,How many purple triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_013,data/images/IMG_013.png,Q6,How many purple triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_013,data/images/IMG_013.png,Q7,What color is the circle?,color,easy,blue,blue,True
+gemini-3.5-flash-lite,IMG_013,data/images/IMG_013.png,Q7,What color is the circle?,color,easy,blue,blue,True
+gemini-3.1-flash-lite,IMG_013,data/images/IMG_013.png,Q8,What shape is the purple object?,shape,easy,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_013,data/images/IMG_013.png,Q8,What shape is the purple object?,shape,easy,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_013,data/images/IMG_013.png,Q9,Which object is larger?,size,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_013,data/images/IMG_013.png,Q9,Which object is larger?,size,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_013,data/images/IMG_013.png,Q10,What shape is on the left?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_013,data/images/IMG_013.png,Q10,What shape is on the left?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_013,data/images/IMG_013.png,Q11,What color is the object on the left?,spatial,medium,blue,blue,True
+gemini-3.5-flash-lite,IMG_013,data/images/IMG_013.png,Q11,What color is the object on the left?,spatial,medium,blue,blue,True
+gemini-3.1-flash-lite,IMG_013,data/images/IMG_013.png,Q12,What shape is on the right?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_013,data/images/IMG_013.png,Q12,What shape is on the right?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_013,data/images/IMG_013.png,Q13,What shape is at the top?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_013,data/images/IMG_013.png,Q13,What shape is at the top?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_013,data/images/IMG_013.png,Q14,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_013,data/images/IMG_013.png,Q14,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_013,data/images/IMG_013.png,Q15,What shape is to the right of the blue triangle?,logical,hard,circle,triangle,False
+gemini-3.5-flash-lite,IMG_013,data/images/IMG_013.png,Q15,What shape is to the right of the blue triangle?,logical,hard,circle,triangle,False
+gemini-3.1-flash-lite,IMG_013,data/images/IMG_013.png,Q16,What shape is to the right of the blue circle?,logical,hard,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_013,data/images/IMG_013.png,Q16,What shape is to the right of the blue circle?,logical,hard,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_013,data/images/IMG_013.png,Q17,Is there a red circle in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_013,data/images/IMG_013.png,Q17,Is there a red circle in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q1,How many shapes are in the image?,counting,easy,8,8,True
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q1,How many shapes are in the image?,counting,easy,8,8,True
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q2,How many circles are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q2,How many circles are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q3,How many squares are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q3,How many squares are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q4,How many triangles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q4,How many triangles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q5,How many blue squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q5,How many blue squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q6,How many blue triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q6,How many blue triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q7,How many orange circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q7,How many orange circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q8,How many orange squares are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q8,How many orange squares are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q9,How many yellow circles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q9,How many yellow circles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q10,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q10,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q11,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q11,What shape is on the left?,spatial,medium,square,circle,False
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q12,What color is the object on the left?,spatial,medium,orange,yellow,False
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q12,What color is the object on the left?,spatial,medium,orange,yellow,False
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q13,What shape is on the right?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q13,What shape is on the right?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q14,What shape is at the top?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q14,What shape is at the top?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q15,What shape is at the bottom?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q15,What shape is at the bottom?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q16,What shape is to the right of the blue square?,logical,hard,triangle,square,False
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q16,What shape is to the right of the blue square?,logical,hard,triangle,square,False
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q17,What shape is to the right of the yellow triangle?,logical,hard,square,circle,False
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q17,What shape is to the right of the yellow triangle?,logical,hard,square,circle,False
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q18,What shape is to the right of the orange circle?,logical,hard,circle,circle,True
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q18,What shape is to the right of the orange circle?,logical,hard,circle,circle,True
+gemini-3.1-flash-lite,IMG_014,data/images/IMG_014.png,Q19,Is there a red circle in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_014,data/images/IMG_014.png,Q19,Is there a red circle in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q1,How many shapes are in the image?,counting,easy,9,9,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q1,How many shapes are in the image?,counting,easy,9,9,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q2,How many circles are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q2,How many circles are present?,counting,easy,3,4,False
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q3,How many squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q3,How many squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q4,How many triangles are present?,counting,easy,5,5,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q4,How many triangles are present?,counting,easy,5,5,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q5,How many blue triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q5,How many blue triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q6,How many green triangles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q6,How many green triangles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q7,How many orange circles are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q7,How many orange circles are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q8,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q8,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q9,How many purple triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q9,How many purple triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q10,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q10,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q11,What color is the square?,color,easy,orange,orange,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q11,What color is the square?,color,easy,orange,orange,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q12,What shape is the blue object?,shape,easy,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q12,What shape is the blue object?,shape,easy,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q13,What shape is the purple object?,shape,easy,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q13,What shape is the purple object?,shape,easy,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q14,What shape is the yellow object?,shape,easy,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q14,What shape is the yellow object?,shape,easy,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q15,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q15,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q16,What color is the object on the left?,spatial,medium,orange,orange,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q16,What color is the object on the left?,spatial,medium,orange,orange,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q17,What shape is on the right?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q17,What shape is on the right?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q18,What shape is at the top?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q18,What shape is at the top?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q19,What shape is at the bottom?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q19,What shape is at the bottom?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q20,What shape is to the right of the orange square?,logical,hard,triangle,circle,False
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q20,What shape is to the right of the orange square?,logical,hard,triangle,circle,False
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q21,What shape is to the right of the blue triangle?,logical,hard,circle,circle,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q21,What shape is to the right of the blue triangle?,logical,hard,circle,circle,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q22,What shape is to the right of the purple triangle?,logical,hard,triangle,none,False
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q22,What shape is to the right of the purple triangle?,logical,hard,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_015,data/images/IMG_015.png,Q23,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_015,data/images/IMG_015.png,Q23,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q1,How many shapes are in the image?,counting,easy,5,5,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q1,How many shapes are in the image?,counting,easy,5,5,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q2,How many circles are present?,counting,easy,3,2,False
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q2,How many circles are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q3,How many squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q3,How many squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q4,How many triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q4,How many triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q5,How many blue circles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q5,How many blue circles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q6,How many green squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q6,How many green squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q7,How many yellow circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q7,How many yellow circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q8,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q8,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q9,What color is the square?,color,easy,green,green,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q9,What color is the square?,color,easy,green,green,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q10,What color is the triangle?,color,easy,yellow,yellow,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q10,What color is the triangle?,color,easy,yellow,yellow,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q11,What shape is the green object?,shape,easy,square,square,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q11,What shape is the green object?,shape,easy,square,square,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q12,Which object is larger?,size,medium,square,square,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q12,Which object is larger?,size,medium,square,circle,False
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q13,Which object is smaller?,size,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q13,Which object is smaller?,size,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q14,What shape is on the left?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q14,What shape is on the left?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q15,What color is the object on the left?,spatial,medium,yellow,yellow,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q15,What color is the object on the left?,spatial,medium,yellow,yellow,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q16,What shape is on the right?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q16,What shape is on the right?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q17,What shape is at the top?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q17,What shape is at the top?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q18,What shape is at the bottom?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q18,What shape is at the bottom?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q19,What shape is to the right of the yellow triangle?,logical,hard,circle,square,False
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q19,What shape is to the right of the yellow triangle?,logical,hard,circle,circle,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q20,What shape is to the right of the yellow circle?,logical,hard,circle,circle,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q20,What shape is to the right of the yellow circle?,logical,hard,circle,circle,True
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q21,What shape is to the right of the green square?,logical,hard,circle,none,False
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q21,What shape is to the right of the green square?,logical,hard,circle,none,False
+gemini-3.1-flash-lite,IMG_016,data/images/IMG_016.png,Q22,Is there a red circle in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_016,data/images/IMG_016.png,Q22,Is there a red circle in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q1,How many shapes are in the image?,counting,easy,6,6,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q1,How many shapes are in the image?,counting,easy,6,6,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q2,How many circles are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q2,How many circles are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q3,How many squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q3,How many squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q4,How many triangles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q4,How many triangles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q5,How many green triangles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q5,How many green triangles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q6,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q6,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q7,How many purple squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q7,How many purple squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q8,How many red circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q8,How many red circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q9,How many yellow circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q9,How many yellow circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q10,What color is the square?,color,easy,purple,purple,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q10,What color is the square?,color,easy,purple,purple,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q11,What shape is the red object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q11,What shape is the red object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q12,What shape is the yellow object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q12,What shape is the yellow object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q13,Which object is smaller?,size,medium,square,square,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q13,Which object is smaller?,size,medium,square,square,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q14,What shape is on the left?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q14,What shape is on the left?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q15,What color is the object on the left?,spatial,medium,purple,purple,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q15,What color is the object on the left?,spatial,medium,purple,purple,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q16,What shape is on the right?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q16,What shape is on the right?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q17,What shape is at the top?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q17,What shape is at the top?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q18,What shape is at the bottom?,spatial,medium,circle,triangle,False
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q18,What shape is at the bottom?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q19,What shape is to the right of the purple circle?,logical,hard,triangle,circle,False
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q19,What shape is to the right of the purple circle?,logical,hard,triangle,red,False
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q20,What shape is to the right of the yellow circle?,logical,hard,circle,square,False
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q20,What shape is to the right of the yellow circle?,logical,hard,circle,square,False
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q21,What shape is to the right of the red circle?,logical,hard,square,none,False
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q21,What shape is to the right of the red circle?,logical,hard,square,none,False
+gemini-3.1-flash-lite,IMG_017,data/images/IMG_017.png,Q22,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_017,data/images/IMG_017.png,Q22,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q1,How many shapes are in the image?,counting,easy,11,11,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q1,How many shapes are in the image?,counting,easy,11,10,False
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q2,How many circles are present?,counting,easy,4,3,False
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q2,How many circles are present?,counting,easy,4,4,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q3,How many squares are present?,counting,easy,4,4,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q3,How many squares are present?,counting,easy,4,4,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q4,How many triangles are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q4,How many triangles are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q5,How many blue circles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q5,How many blue circles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q6,How many blue squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q6,How many blue squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q7,How many blue triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q7,How many blue triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q8,How many orange circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q8,How many orange circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q9,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q9,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q10,How many orange triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q10,How many orange triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q11,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q11,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q12,How many purple squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q12,How many purple squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q13,How many purple triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q13,How many purple triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q14,How many yellow squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q14,How many yellow squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q15,What shape is the yellow object?,shape,easy,square,square,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q15,What shape is the yellow object?,shape,easy,square,square,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q16,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q16,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q17,What color is the object on the left?,spatial,medium,yellow,purple,False
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q17,What color is the object on the left?,spatial,medium,yellow,purple,False
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q18,What shape is on the right?,spatial,medium,square,triangle,False
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q18,What shape is on the right?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q19,What shape is to the right of the yellow square?,logical,hard,square,none,False
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q19,What shape is to the right of the yellow square?,logical,hard,square,none,False
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q20,What shape is to the right of the purple square?,logical,hard,circle,square,False
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q20,What shape is to the right of the purple square?,logical,hard,circle,square,False
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q21,What shape is to the right of the orange circle?,logical,hard,square,circle,False
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q21,What shape is to the right of the orange circle?,logical,hard,square,circle,False
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q22,What shape is to the right of the orange square?,logical,hard,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q22,What shape is to the right of the orange square?,logical,hard,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q23,What shape is to the right of the blue triangle?,logical,hard,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q23,What shape is to the right of the blue triangle?,logical,hard,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q24,What shape is to the right of the orange triangle?,logical,hard,square,none,False
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q24,What shape is to the right of the orange triangle?,logical,hard,square,square,True
+gemini-3.1-flash-lite,IMG_018,data/images/IMG_018.png,Q25,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_018,data/images/IMG_018.png,Q25,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_019,data/images/IMG_019.png,Q1,How many shapes are in the image?,counting,easy,4,4,True
+gemini-3.5-flash-lite,IMG_019,data/images/IMG_019.png,Q1,How many shapes are in the image?,counting,easy,4,4,True
+gemini-3.1-flash-lite,IMG_019,data/images/IMG_019.png,Q2,How many circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_019,data/images/IMG_019.png,Q2,How many circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_019,data/images/IMG_019.png,Q3,How many squares are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_019,data/images/IMG_019.png,Q3,How many squares are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_019,data/images/IMG_019.png,Q4,How many green squares are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_019,data/images/IMG_019.png,Q4,How many green squares are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_019,data/images/IMG_019.png,Q5,How many orange circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_019,data/images/IMG_019.png,Q5,How many orange circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_019,data/images/IMG_019.png,Q6,What color is the circle?,color,easy,orange,orange,True
+gemini-3.5-flash-lite,IMG_019,data/images/IMG_019.png,Q6,What color is the circle?,color,easy,orange,orange,True
+gemini-3.1-flash-lite,IMG_019,data/images/IMG_019.png,Q7,What shape is the orange object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_019,data/images/IMG_019.png,Q7,What shape is the orange object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_019,data/images/IMG_019.png,Q8,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_019,data/images/IMG_019.png,Q8,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_019,data/images/IMG_019.png,Q9,What color is the object on the left?,spatial,medium,green,green,True
+gemini-3.5-flash-lite,IMG_019,data/images/IMG_019.png,Q9,What color is the object on the left?,spatial,medium,green,green,True
+gemini-3.1-flash-lite,IMG_019,data/images/IMG_019.png,Q10,What shape is on the right?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_019,data/images/IMG_019.png,Q10,What shape is on the right?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_019,data/images/IMG_019.png,Q11,What shape is at the top?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_019,data/images/IMG_019.png,Q11,What shape is at the top?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_019,data/images/IMG_019.png,Q12,What shape is at the bottom?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_019,data/images/IMG_019.png,Q12,What shape is at the bottom?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_019,data/images/IMG_019.png,Q13,Is there a red circle in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q2,How many circles are present?,counting,easy,4,4,True
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q2,How many circles are present?,counting,easy,4,4,True
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q3,How many squares are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q3,How many squares are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q4,How many triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q4,How many triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q5,How many green circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q5,How many green circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q6,How many green squares are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q6,How many green squares are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q7,How many green triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q7,How many green triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q8,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q8,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q9,How many red circles are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q9,How many red circles are present?,counting,easy,3,4,False
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q10,What color is the triangle?,color,easy,green,green,True
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q10,What color is the triangle?,color,easy,green,green,True
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q11,What shape is the orange object?,shape,easy,square,square,True
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q11,What shape is the orange object?,shape,easy,square,square,True
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q12,What shape is on the left?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q12,What shape is on the left?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q13,What color is the object on the left?,spatial,medium,green,green,True
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q13,What color is the object on the left?,spatial,medium,green,green,True
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q14,What shape is on the right?,spatial,medium,square,circle,False
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q14,What shape is on the right?,spatial,medium,square,circle,False
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q15,What shape is at the top?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q15,What shape is at the top?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q16,What shape is at the bottom?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q16,What shape is at the bottom?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q17,What shape is to the right of the green circle?,logical,hard,circle,circle,True
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q17,What shape is to the right of the green circle?,logical,hard,circle,circle,True
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q18,What shape is to the right of the green triangle?,logical,hard,square,circle,False
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q18,What shape is to the right of the green triangle?,logical,hard,square,circle,False
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q19,What shape is to the right of the orange square?,logical,hard,circle,square,False
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q19,What shape is to the right of the orange square?,logical,hard,circle,square,False
+gemini-3.1-flash-lite,IMG_020,data/images/IMG_020.png,Q20,Is there a red triangle in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_020,data/images/IMG_020.png,Q20,Is there a red triangle in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q1,How many shapes are in the image?,counting,easy,12,12,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q1,How many shapes are in the image?,counting,easy,12,11,False
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q2,How many circles are present?,counting,easy,6,5,False
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q2,How many circles are present?,counting,easy,6,6,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q3,How many squares are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q3,How many squares are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q4,How many triangles are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q4,How many triangles are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q5,How many blue circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q5,How many blue circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q6,How many blue triangles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q6,How many blue triangles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q7,How many green circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q7,How many green circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q8,How many green squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q8,How many green squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q9,How many green triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q9,How many green triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q10,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q10,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q11,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q11,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q12,How many red circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q12,How many red circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q13,How many yellow circles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q13,How many yellow circles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q14,How many yellow squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q14,How many yellow squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q15,What shape is the orange object?,shape,easy,square,square,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q15,What shape is the orange object?,shape,easy,square,square,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q16,What shape is the purple object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q16,What shape is the purple object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q17,What shape is the red object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q17,What shape is the red object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q18,What shape is on the right?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q18,What shape is on the right?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q19,What shape is at the top?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q19,What shape is at the top?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q20,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q20,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q21,What shape is to the right of the red circle?,logical,hard,circle,square,False
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q21,What shape is to the right of the red circle?,logical,hard,circle,square,False
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q22,What shape is to the right of the green circle?,logical,hard,square,square,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q22,What shape is to the right of the green circle?,logical,hard,square,square,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q23,What shape is to the right of the yellow square?,logical,hard,square,circle,False
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q23,What shape is to the right of the yellow square?,logical,hard,square,circle,False
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q24,What shape is to the right of the green square?,logical,hard,square,circle,False
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q24,What shape is to the right of the green square?,logical,hard,square,square,True
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q25,What shape is to the right of the blue circle?,logical,hard,triangle,square,False
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q25,What shape is to the right of the blue circle?,logical,hard,triangle,square,False
+gemini-3.1-flash-lite,IMG_021,data/images/IMG_021.png,Q26,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_021,data/images/IMG_021.png,Q26,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_022,data/images/IMG_022.png,Q1,How many shapes are in the image?,counting,easy,4,4,True
+gemini-3.5-flash-lite,IMG_022,data/images/IMG_022.png,Q1,How many shapes are in the image?,counting,easy,4,4,True
+gemini-3.1-flash-lite,IMG_022,data/images/IMG_022.png,Q2,How many circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_022,data/images/IMG_022.png,Q2,How many circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_022,data/images/IMG_022.png,Q3,How many triangles are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_022,data/images/IMG_022.png,Q3,How many triangles are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_022,data/images/IMG_022.png,Q4,How many blue triangles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_022,data/images/IMG_022.png,Q4,How many blue triangles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_022,data/images/IMG_022.png,Q5,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_022,data/images/IMG_022.png,Q5,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_022,data/images/IMG_022.png,Q6,How many red triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_022,data/images/IMG_022.png,Q6,How many red triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_022,data/images/IMG_022.png,Q7,What color is the circle?,color,easy,purple,purple,True
+gemini-3.5-flash-lite,IMG_022,data/images/IMG_022.png,Q7,What color is the circle?,color,easy,purple,purple,True
+gemini-3.1-flash-lite,IMG_022,data/images/IMG_022.png,Q8,What shape is the purple object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_022,data/images/IMG_022.png,Q8,What shape is the purple object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_022,data/images/IMG_022.png,Q9,What shape is the red object?,shape,easy,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_022,data/images/IMG_022.png,Q9,What shape is the red object?,shape,easy,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_022,data/images/IMG_022.png,Q10,What shape is on the left?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_022,data/images/IMG_022.png,Q10,What shape is on the left?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_022,data/images/IMG_022.png,Q11,What color is the object on the left?,spatial,medium,red,red,True
+gemini-3.5-flash-lite,IMG_022,data/images/IMG_022.png,Q11,What color is the object on the left?,spatial,medium,red,red,True
+gemini-3.1-flash-lite,IMG_022,data/images/IMG_022.png,Q12,What shape is on the right?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_022,data/images/IMG_022.png,Q12,What shape is on the right?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_022,data/images/IMG_022.png,Q13,What shape is at the top?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_022,data/images/IMG_022.png,Q13,What shape is at the top?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_022,data/images/IMG_022.png,Q14,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_022,data/images/IMG_022.png,Q14,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_022,data/images/IMG_022.png,Q15,What shape is to the right of the red triangle?,logical,hard,circle,circle,True
+gemini-3.5-flash-lite,IMG_022,data/images/IMG_022.png,Q15,What shape is to the right of the red triangle?,logical,hard,circle,circle,True
+gemini-3.1-flash-lite,IMG_022,data/images/IMG_022.png,Q16,What shape is to the right of the purple circle?,logical,hard,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_022,data/images/IMG_022.png,Q16,What shape is to the right of the purple circle?,logical,hard,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_022,data/images/IMG_022.png,Q17,Is there a red circle in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_022,data/images/IMG_022.png,Q17,Is there a red circle in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q1,How many shapes are in the image?,counting,easy,7,7,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q1,How many shapes are in the image?,counting,easy,7,7,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q2,How many circles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q2,How many circles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q3,How many squares are present?,counting,easy,4,3,False
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q3,How many squares are present?,counting,easy,4,4,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q4,How many triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q4,How many triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q5,How many blue circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q5,How many blue circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q6,How many green squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q6,How many green squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q7,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q7,How many orange squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q8,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q8,How many purple circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q9,How many purple squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q9,How many purple squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q10,How many yellow squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q10,How many yellow squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q11,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q11,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q12,What color is the triangle?,color,easy,yellow,yellow,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q12,What color is the triangle?,color,easy,yellow,yellow,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q13,What shape is the blue object?,shape,easy,circle,circle,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q13,What shape is the blue object?,shape,easy,circle,circle,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q14,What shape is the green object?,shape,easy,square,square,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q14,What shape is the green object?,shape,easy,square,square,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q15,What shape is the orange object?,shape,easy,square,square,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q15,What shape is the orange object?,shape,easy,square,square,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q16,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q16,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q17,What color is the object on the left?,spatial,medium,orange,orange,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q17,What color is the object on the left?,spatial,medium,orange,orange,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q18,What shape is on the right?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q18,What shape is on the right?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q19,What shape is at the top?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q19,What shape is at the top?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q20,What shape is at the bottom?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q20,What shape is at the bottom?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q21,What shape is to the right of the orange square?,logical,hard,triangle,circle,False
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q21,What shape is to the right of the orange square?,logical,hard,triangle,circle,False
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q22,What shape is to the right of the yellow triangle?,logical,hard,square,square,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q22,What shape is to the right of the yellow triangle?,logical,hard,square,square,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q23,What shape is to the right of the purple square?,logical,hard,circle,square,False
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q23,What shape is to the right of the purple square?,logical,hard,circle,green,False
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q24,What shape is to the right of the purple circle?,logical,hard,square,square,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q24,What shape is to the right of the purple circle?,logical,hard,square,square,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q25,What shape is to the right of the yellow square?,logical,hard,circle,none,False
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q25,What shape is to the right of the yellow square?,logical,hard,circle,circle,True
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q26,What shape is to the right of the blue circle?,logical,hard,square,none,False
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q26,What shape is to the right of the blue circle?,logical,hard,square,none,False
+gemini-3.1-flash-lite,IMG_023,data/images/IMG_023.png,Q27,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_023,data/images/IMG_023.png,Q27,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q1,How many shapes are in the image?,counting,easy,9,9,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q1,How many shapes are in the image?,counting,easy,9,9,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q2,How many circles are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q2,How many circles are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q3,How many squares are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q3,How many squares are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q4,How many triangles are present?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q4,How many triangles are present?,counting,easy,3,3,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q5,How many blue triangles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q5,How many blue triangles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q6,How many green squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q6,How many green squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q7,How many purple circles are present?,counting,easy,2,2,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q7,How many purple circles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q8,How many purple squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q8,How many purple squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q9,How many yellow circles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q9,How many yellow circles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q10,How many yellow squares are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q10,How many yellow squares are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q11,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q11,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q12,What shape is the green object?,shape,easy,square,square,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q12,What shape is the green object?,shape,easy,square,square,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q13,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q13,What shape is on the left?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q14,What color is the object on the left?,spatial,medium,purple,purple,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q14,What color is the object on the left?,spatial,medium,purple,purple,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q15,What shape is on the right?,spatial,medium,square,square,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q15,What shape is on the right?,spatial,medium,square,square,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q16,What shape is at the top?,spatial,medium,circle,circle,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q16,What shape is at the top?,spatial,medium,circle,circle,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q17,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q17,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q18,What shape is to the right of the purple square?,logical,hard,triangle,triangle,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q18,What shape is to the right of the purple square?,logical,hard,triangle,blue,False
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q19,What shape is to the right of the yellow circle?,logical,hard,triangle,square,False
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q19,What shape is to the right of the yellow circle?,logical,hard,triangle,square,False
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q20,What shape is to the right of the yellow triangle?,logical,hard,square,square,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q21,What shape is to the right of the green square?,logical,hard,circle,none,False
+gemini-3.1-flash-lite,IMG_024,data/images/IMG_024.png,Q22,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.5-flash-lite,IMG_024,data/images/IMG_024.png,Q22,Is there a red square in the image?,logical,hard,no,no,True
+gemini-3.1-flash-lite,IMG_025,data/images/IMG_025.png,Q1,How many shapes are in the image?,counting,easy,3,3,True
+gemini-3.5-flash-lite,IMG_025,data/images/IMG_025.png,Q2,How many circles are present?,counting,easy,2,2,True
+gemini-3.1-flash-lite,IMG_025,data/images/IMG_025.png,Q3,How many triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_025,data/images/IMG_025.png,Q3,How many triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_025,data/images/IMG_025.png,Q6,How many yellow triangles are present?,counting,easy,1,1,True
+gemini-3.5-flash-lite,IMG_025,data/images/IMG_025.png,Q11,What color is the object on the left?,spatial,medium,purple,purple,True
+gemini-3.5-flash-lite,IMG_025,data/images/IMG_025.png,Q12,What shape is on the right?,spatial,medium,triangle,triangle,True
+gemini-3.1-flash-lite,IMG_025,data/images/IMG_025.png,Q14,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q1,How many shapes are in the image?,counting,easy,8,10,False
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q2,How many circles are present?,counting,easy,4,6,False
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q3,How many squares are present?,counting,easy,4,4,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q4,How many blue circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q5,How many green squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q6,How many orange circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q7,How many orange squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q8,How many purple squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q9,How many red circles are present?,counting,easy,2,3,False
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q10,How many yellow squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q11,What shape is the blue object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q12,What shape is the green object?,shape,easy,square,square,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q13,What shape is the purple object?,shape,easy,square,square,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q14,What shape is the yellow object?,shape,easy,square,square,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q15,What shape is on the left?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q16,What color is the object on the left?,spatial,medium,red,red,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q17,What shape is on the right?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q18,What shape is at the top?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q19,What shape is at the bottom?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q20,What shape is to the right of the orange circle?,logical,hard,square,square,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q21,What shape is to the right of the yellow square?,logical,hard,circle,square,False
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q22,What shape is to the right of the blue circle?,logical,hard,circle,square,False
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q23,What shape is to the right of the orange square?,logical,hard,square,square,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q24,What shape is to the right of the green square?,logical,hard,square,square,True
+qwen/qwen3.8-27b,IMG_026,data/images/IMG_026.png,Q25,Is there a red square in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q1,How many shapes are in the image?,counting,easy,9,10,False
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q2,How many circles are present?,counting,easy,3,3,True
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q3,How many squares are present?,counting,easy,4,5,False
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q4,How many triangles are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q5,How many blue circles are present?,counting,easy,2,3,False
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q6,How many orange squares are present?,counting,easy,3,5,False
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q7,How many purple triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q8,How many red circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q9,How many red squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q10,How many red triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q11,What shape is the purple object?,shape,easy,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q12,What shape is on the left?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q13,What color is the object on the left?,spatial,medium,orange,orange,True
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q14,What shape is on the right?,spatial,medium,circle,triangle,False
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q15,What shape is at the top?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q16,What shape is at the bottom?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q17,What shape is to the right of the red square?,logical,hard,square,circle,False
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q18,What shape is to the right of the red triangle?,logical,hard,circle,square,False
+qwen/qwen3.8-27b,IMG_027,data/images/IMG_027.png,Q19,Is there a blue square in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q1,How many shapes are in the image?,counting,easy,3,5,False
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q2,How many squares are present?,counting,easy,2,3,False
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q3,How many triangles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q4,How many orange triangles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q5,How many purple squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q6,How many red squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q7,What color is the triangle?,color,easy,orange,orange,True
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q8,What shape is the orange object?,shape,easy,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q9,What shape is the purple object?,shape,easy,square,square,True
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q10,What shape is the red object?,shape,easy,square,square,True
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q11,What shape is on the left?,spatial,medium,triangle,square,False
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q12,What color is the object on the left?,spatial,medium,orange,purple,False
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q13,What shape is on the right?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q14,What shape is at the top?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q15,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q16,What shape is to the right of the orange triangle?,logical,hard,square,square,True
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q17,What shape is to the right of the purple square?,logical,hard,square,triangle,False
+qwen/qwen3.8-27b,IMG_028,data/images/IMG_028.png,Q18,Is there a red triangle in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_029,data/images/IMG_029.png,Q1,How many shapes are in the image?,counting,easy,7,12,False
+qwen/qwen3.8-27b,IMG_029,data/images/IMG_029.png,Q2,How many circles are present?,counting,easy,2,3,False
+qwen/qwen3.8-27b,IMG_029,data/images/IMG_029.png,Q3,How many squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_029,data/images/IMG_029.png,Q4,How many triangles are present?,counting,easy,4,7,False
+qwen/qwen3.8-27b,IMG_029,data/images/IMG_029.png,Q5,How many blue circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_029,data/images/IMG_029.png,Q6,How many blue triangles are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_029,data/images/IMG_029.png,Q7,How many green circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_029,data/images/IMG_029.png,Q8,How many orange squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_029,data/images/IMG_029.png,Q9,How many orange triangles are present?,counting,easy,2,5,False
+qwen/qwen3.8-27b,IMG_029,data/images/IMG_029.png,Q10,What color is the square?,color,easy,orange,orange,True
+qwen/qwen3.8-27b,IMG_029,data/images/IMG_029.png,Q11,What shape is the green object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_029,data/images/IMG_029.png,Q12,Which object is smaller?,size,medium,square,square,True
+qwen/qwen3.8-27b,IMG_029,data/images/IMG_029.png,Q13,What shape is on the right?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_029,data/images/IMG_029.png,Q14,What shape is to the right of the green circle?,logical,hard,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_029,data/images/IMG_029.png,Q15,What shape is to the right of the orange square?,logical,hard,circle,triangle,False
+qwen/qwen3.8-27b,IMG_029,data/images/IMG_029.png,Q16,What shape is to the right of the blue circle?,logical,hard,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_029,data/images/IMG_029.png,Q17,Is there a red triangle in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q1,How many shapes are in the image?,counting,easy,9,10,False
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q2,How many circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q3,How many squares are present?,counting,easy,3,3,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q4,How many triangles are present?,counting,easy,5,6,False
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q5,How many blue triangles are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q6,How many green squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q7,How many green triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q8,How many orange triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q9,How many purple triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q10,How many red squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q11,How many yellow circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q12,How many yellow squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q13,What color is the circle?,color,easy,yellow,yellow,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q14,What shape is the orange object?,shape,easy,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q15,What shape is the purple object?,shape,easy,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q16,What shape is the red object?,shape,easy,square,square,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q17,Which object is smaller?,size,medium,circle,purple,False
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q18,What shape is on the left?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q19,What color is the object on the left?,spatial,medium,green,green,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q20,What shape is on the right?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q21,What shape is to the right of the green triangle?,logical,hard,square,square,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q22,What shape is to the right of the yellow square?,logical,hard,square,triangle,False
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q23,What shape is to the right of the red square?,logical,hard,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q24,What shape is to the right of the purple triangle?,logical,hard,square,triangle,False
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q25,What shape is to the right of the green square?,logical,hard,circle,triangle,False
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q26,What shape is to the right of the yellow circle?,logical,hard,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q27,What shape is to the right of the orange triangle?,logical,hard,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_030,data/images/IMG_030.png,Q28,Is there a red triangle in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q1,How many shapes are in the image?,counting,easy,4,4,True
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q2,How many circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q3,How many squares are present?,counting,easy,3,3,True
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q4,How many green squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q5,How many orange circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q6,How many orange squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q7,How many yellow squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q8,What color is the circle?,color,easy,orange,orange,True
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q9,What shape is the green object?,shape,easy,square,square,True
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q10,What shape is the yellow object?,shape,easy,square,square,True
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q11,Which object is smaller?,size,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q12,What shape is on the left?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q13,What color is the object on the left?,spatial,medium,green,orange,False
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q14,What shape is on the right?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q15,What shape is at the top?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q16,What shape is at the bottom?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q17,What shape is to the right of the green square?,logical,hard,square,square,True
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q18,What shape is to the right of the orange square?,logical,hard,square,circle,False
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q19,What shape is to the right of the yellow square?,logical,hard,circle,none,False
+qwen/qwen3.8-27b,IMG_031,data/images/IMG_031.png,Q20,Is there a red circle in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q1,How many shapes are in the image?,counting,easy,8,12,False
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q2,How many circles are present?,counting,easy,4,6,False
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q3,How many squares are present?,counting,easy,3,5,False
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q4,How many triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q5,How many blue squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q6,How many green circles are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q7,How many purple circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q8,How many red squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q9,How many red triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q10,How many yellow circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q11,How many yellow squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q12,What color is the triangle?,color,easy,red,red,True
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q13,What shape is the blue object?,shape,easy,square,square,True
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q14,What shape is the purple object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q15,What shape is on the left?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q16,What color is the object on the left?,spatial,medium,purple,purple,True
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q17,What shape is at the bottom?,spatial,medium,circle,triangle,False
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q18,What shape is to the right of the purple circle?,logical,hard,triangle,square,False
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q19,What shape is to the right of the red triangle?,logical,hard,square,circle,False
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q20,What shape is to the right of the yellow square?,logical,hard,square,circle,False
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q21,What shape is to the right of the blue square?,logical,hard,circle,square,False
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q22,What shape is to the right of the yellow circle?,logical,hard,circle,square,False
+qwen/qwen3.8-27b,IMG_032,data/images/IMG_032.png,Q23,Is there a red circle in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q1,How many shapes are in the image?,counting,easy,12,12,True
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q2,How many circles are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q3,How many squares are present?,counting,easy,3,2,False
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q4,How many triangles are present?,counting,easy,7,8,False
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q5,How many blue circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q6,How many blue triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q7,How many green circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q8,How many green squares are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q9,How many green triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q10,How many purple triangles are present?,counting,easy,4,4,True
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q11,How many yellow squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q12,How many yellow triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q13,What shape is on the left?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q14,What color is the object on the left?,spatial,medium,blue,blue,True
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q15,What shape is on the right?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q16,What shape is at the top?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q17,What shape is at the bottom?,spatial,medium,square,triangle,False
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q18,What shape is to the right of the blue triangle?,logical,hard,triangle,circle,False
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q19,What shape is to the right of the blue circle?,logical,hard,triangle,square,False
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q20,What shape is to the right of the yellow square?,logical,hard,circle,triangle,False
+qwen/qwen3.8-27b,IMG_033,data/images/IMG_033.png,Q21,Is there a red triangle in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_034,data/images/IMG_034.png,Q1,How many shapes are in the image?,counting,easy,4,6,False
+qwen/qwen3.8-27b,IMG_034,data/images/IMG_034.png,Q2,How many squares are present?,counting,easy,4,6,False
+qwen/qwen3.8-27b,IMG_034,data/images/IMG_034.png,Q3,How many blue squares are present?,counting,easy,2,3,False
+qwen/qwen3.8-27b,IMG_034,data/images/IMG_034.png,Q4,How many yellow squares are present?,counting,easy,2,3,False
+qwen/qwen3.8-27b,IMG_034,data/images/IMG_034.png,Q5,What shape is on the left?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_034,data/images/IMG_034.png,Q6,What color is the object on the left?,spatial,medium,yellow,yellow,True
+qwen/qwen3.8-27b,IMG_034,data/images/IMG_034.png,Q7,What shape is on the right?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_034,data/images/IMG_034.png,Q8,What shape is at the top?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_034,data/images/IMG_034.png,Q9,What shape is at the bottom?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_034,data/images/IMG_034.png,Q10,Is there a red square in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q1,How many shapes are in the image?,counting,easy,7,12,False
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q2,How many circles are present?,counting,easy,4,8,False
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q3,How many squares are present?,counting,easy,2,4,False
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q4,How many triangles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q5,How many blue circles are present?,counting,easy,2,4,False
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q6,How many blue squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q7,How many green circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q8,How many red circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q9,How many red squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q10,How many yellow triangles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q11,What color is the triangle?,color,easy,yellow,yellow,True
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q12,What shape is the green object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q13,What shape is the yellow object?,shape,easy,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q14,Which object is smaller?,size,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q15,What shape is on the left?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q16,What color is the object on the left?,spatial,medium,blue,blue,True
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q17,What shape is on the right?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q18,What shape is at the top?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q19,What shape is at the bottom?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q20,What shape is to the right of the blue square?,logical,hard,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q21,What shape is to the right of the yellow triangle?,logical,hard,circle,circle,True
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q22,What shape is to the right of the red circle?,logical,hard,circle,circle,True
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q23,What shape is to the right of the green circle?,logical,hard,square,square,True
+qwen/qwen3.8-27b,IMG_035,data/images/IMG_035.png,Q24,Is there a red triangle in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q1,How many shapes are in the image?,counting,easy,10,12,False
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q2,How many circles are present?,counting,easy,7,9,False
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q3,How many squares are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q4,How many triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q5,How many blue circles are present?,counting,easy,3,6,False
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q6,How many green circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q7,How many green squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q8,How many orange triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q9,How many purple circles are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q10,How many purple squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q11,How many yellow circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q12,What color is the triangle?,color,easy,orange,orange,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q13,What shape is the orange object?,shape,easy,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q14,What shape is the yellow object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q15,Which object is smaller?,size,medium,triangle,yellow circle,False
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q16,What shape is on the left?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q17,What color is the object on the left?,spatial,medium,purple,purple,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q18,What shape is on the right?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q19,What shape is at the top?,spatial,medium,circle,triangle,False
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q20,What shape is at the bottom?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q21,What shape is to the right of the purple square?,logical,hard,circle,circle,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q22,What shape is to the right of the yellow circle?,logical,hard,circle,circle,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q23,What shape is to the right of the green square?,logical,hard,circle,circle,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q24,What shape is to the right of the green circle?,logical,hard,circle,circle,True
+qwen/qwen3.8-27b,IMG_036,data/images/IMG_036.png,Q25,Is there a red circle in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_037,data/images/IMG_037.png,Q1,How many shapes are in the image?,counting,easy,3,3,True
+qwen/qwen3.8-27b,IMG_037,data/images/IMG_037.png,Q2,How many circles are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_037,data/images/IMG_037.png,Q3,How many squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_037,data/images/IMG_037.png,Q4,How many green circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_037,data/images/IMG_037.png,Q5,How many green squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_037,data/images/IMG_037.png,Q6,How many purple circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_037,data/images/IMG_037.png,Q7,What color is the square?,color,easy,green,green,True
+qwen/qwen3.8-27b,IMG_037,data/images/IMG_037.png,Q8,What shape is the purple object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_037,data/images/IMG_037.png,Q9,What shape is on the right?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_037,data/images/IMG_037.png,Q10,What shape is at the top?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_037,data/images/IMG_037.png,Q11,What shape is at the bottom?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_037,data/images/IMG_037.png,Q12,What shape is to the right of the green circle?,logical,hard,circle,circle,True
+qwen/qwen3.8-27b,IMG_037,data/images/IMG_037.png,Q13,Is there a red square in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q1,How many shapes are in the image?,counting,easy,7,12,False
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q2,How many circles are present?,counting,easy,2,4,False
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q3,How many squares are present?,counting,easy,4,6,False
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q4,How many triangles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q5,How many blue circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q6,How many blue squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q7,How many green circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q8,How many green squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q9,How many orange squares are present?,counting,easy,2,4,False
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q10,How many yellow triangles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q11,What color is the triangle?,color,easy,yellow,yellow,True
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q12,What shape is the yellow object?,shape,easy,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q13,What shape is on the left?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q14,What color is the object on the left?,spatial,medium,green,green,True
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q15,What shape is on the right?,spatial,medium,triangle,square,False
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q16,What shape is at the top?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q17,What shape is at the bottom?,spatial,medium,circle,square,False
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q18,What shape is to the right of the green circle?,logical,hard,circle,square,False
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q19,What shape is to the right of the green square?,logical,hard,square,square,True
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q20,What shape is to the right of the blue square?,logical,hard,triangle,square,False
+qwen/qwen3.8-27b,IMG_038,data/images/IMG_038.png,Q21,Is there a red square in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q1,How many shapes are in the image?,counting,easy,12,12,True
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q2,How many circles are present?,counting,easy,3,4,False
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q3,How many squares are present?,counting,easy,5,5,True
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q4,How many triangles are present?,counting,easy,4,3,False
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q5,How many blue circles are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q6,How many blue squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q7,How many green squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q8,How many green triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q9,How many orange squares are present?,counting,easy,3,3,True
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q10,How many purple circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q11,How many purple triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q12,How many red triangles are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q13,What shape is on the left?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q14,What color is the object on the left?,spatial,medium,orange,orange,True
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q15,What shape is on the right?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q16,What shape is at the top?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q17,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q18,What shape is to the right of the purple circle?,logical,hard,triangle,square,False
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q19,What shape is to the right of the blue square?,logical,hard,square,triangle,False
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q20,What shape is to the right of the green square?,logical,hard,triangle,circle,False
+qwen/qwen3.8-27b,IMG_039,data/images/IMG_039.png,Q21,Is there a red square in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q1,How many shapes are in the image?,counting,easy,3,4,False
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q2,How many circles are present?,counting,easy,2,3,False
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q3,How many squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q4,How many blue circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q5,How many orange squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q6,How many yellow circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q7,What color is the square?,color,easy,orange,orange,True
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q8,What shape is the blue object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q9,What shape is the orange object?,shape,easy,square,square,True
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q10,What shape is the yellow object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q11,Which object is smaller?,size,medium,square,circle,False
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q12,What shape is on the left?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q13,What color is the object on the left?,spatial,medium,blue,blue,True
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q14,What shape is on the right?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q15,What shape is at the top?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q16,What shape is at the bottom?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q17,What shape is to the right of the blue circle?,logical,hard,circle,square,False
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q18,What shape is to the right of the yellow circle?,logical,hard,square,square,True
+qwen/qwen3.8-27b,IMG_040,data/images/IMG_040.png,Q19,Is there a red square in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q1,How many shapes are in the image?,counting,easy,7,12,False
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q2,How many circles are present?,counting,easy,2,4,False
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q3,How many squares are present?,counting,easy,5,8,False
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q4,How many blue squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q5,How many green squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q6,How many purple circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q7,How many purple squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q8,How many red squares are present?,counting,easy,2,4,False
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q9,How many yellow circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q10,What shape is the blue object?,shape,easy,square,square,True
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q11,What shape is the green object?,shape,easy,square,square,True
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q12,What shape is the yellow object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q13,What shape is on the left?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q14,What color is the object on the left?,spatial,medium,purple,purple,True
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q15,What shape is on the right?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q16,What shape is at the bottom?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q17,What shape is to the right of the purple circle?,logical,hard,square,square,True
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q18,What shape is to the right of the purple square?,logical,hard,square,square,True
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q19,What shape is to the right of the blue square?,logical,hard,square,square,True
+qwen/qwen3.8-27b,IMG_041,data/images/IMG_041.png,Q20,Is there a red circle in the image?,logical,hard,no,yes,False
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q1,How many shapes are in the image?,counting,easy,11,12,False
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q2,How many circles are present?,counting,easy,5,6,False
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q3,How many squares are present?,counting,easy,4,4,True
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q4,How many triangles are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q5,How many blue squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q6,How many green circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q7,How many orange squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q8,How many purple circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q9,How many purple squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q10,How many purple triangles are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q11,How many red circles are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q12,How many red squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q13,How many yellow circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q14,What shape is the blue object?,shape,easy,square,square,True
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q15,What shape is the green object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q16,What shape is the orange object?,shape,easy,square,square,True
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q17,What shape is the yellow object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q18,What shape is on the right?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q19,What shape is at the bottom?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q20,What shape is to the right of the orange square?,logical,hard,circle,circle,True
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q21,What shape is to the right of the purple circle?,logical,hard,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_042,data/images/IMG_042.png,Q22,Is there a red triangle in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q1,How many shapes are in the image?,counting,easy,3,5,False
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q2,How many circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q3,How many squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q4,How many triangles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q5,How many blue circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q6,How many orange squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q7,How many orange triangles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q8,What color is the circle?,color,easy,blue,blue,True
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q9,What color is the square?,color,easy,orange,orange,True
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q10,What color is the triangle?,color,easy,orange,orange,True
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q11,What shape is the blue object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q12,Which object is larger?,size,medium,triangle,square,False
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q13,Which object is smaller?,size,medium,square,circle,False
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q14,What shape is on the left?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q15,What color is the object on the left?,spatial,medium,orange,orange,True
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q16,What shape is on the right?,spatial,medium,circle,square,False
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q17,What shape is at the bottom?,spatial,medium,circle,square,False
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q18,What shape is to the right of the orange triangle?,logical,hard,square,square,True
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q19,What shape is to the right of the orange square?,logical,hard,circle,circle,True
+qwen/qwen3.8-27b,IMG_043,data/images/IMG_043.png,Q20,Is there a red triangle in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q1,How many shapes are in the image?,counting,easy,6,6,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q2,How many circles are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q3,How many squares are present?,counting,easy,3,3,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q4,How many triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q5,How many blue circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q6,How many green squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q7,How many green triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q8,How many purple circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q9,How many purple squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q10,How many yellow squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q11,What color is the triangle?,color,easy,green,green,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q12,What shape is the blue object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q13,What shape is the yellow object?,shape,easy,square,square,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q14,Which object is larger?,size,medium,triangle,square,False
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q15,What shape is on the left?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q16,What color is the object on the left?,spatial,medium,green,green,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q17,What shape is on the right?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q18,What shape is at the top?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q19,What shape is at the bottom?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q20,What shape is to the right of the green triangle?,logical,hard,square,square,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q21,What shape is to the right of the green square?,logical,hard,square,circle,False
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q22,What shape is to the right of the purple square?,logical,hard,square,circle,False
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q23,What shape is to the right of the yellow square?,logical,hard,circle,circle,True
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q24,What shape is to the right of the purple circle?,logical,hard,circle,square,False
+qwen/qwen3.8-27b,IMG_044,data/images/IMG_044.png,Q25,Is there a red triangle in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q1,How many shapes are in the image?,counting,easy,10,10,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q2,How many circles are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q3,How many squares are present?,counting,easy,3,3,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q4,How many triangles are present?,counting,easy,5,5,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q5,How many blue squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q6,How many blue triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q7,How many green squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q8,How many green triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q9,How many orange triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q10,How many purple circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q11,How many purple squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q12,How many purple triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q13,How many red triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q14,How many yellow circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q15,What shape is the orange object?,shape,easy,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q16,What shape is the red object?,shape,easy,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q17,What shape is the yellow object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q18,What shape is on the left?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q19,What color is the object on the left?,spatial,medium,blue,blue,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q20,What shape is on the right?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q21,What shape is at the top?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q22,What shape is to the right of the blue triangle?,logical,hard,square,circle,False
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q23,What shape is to the right of the blue square?,logical,hard,circle,triangle,False
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q24,What shape is to the right of the purple circle?,logical,hard,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q25,What shape is to the right of the orange triangle?,logical,hard,triangle,circle,False
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q26,What shape is to the right of the red triangle?,logical,hard,triangle,square,False
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q27,What shape is to the right of the purple triangle?,logical,hard,circle,square,False
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q28,What shape is to the right of the yellow circle?,logical,hard,triangle,square,False
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q29,What shape is to the right of the green triangle?,logical,hard,square,circle,False
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q30,What shape is to the right of the purple square?,logical,hard,square,none,False
+qwen/qwen3.8-27b,IMG_045,data/images/IMG_045.png,Q31,Is there a red square in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q1,How many shapes are in the image?,counting,easy,4,5,False
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q2,How many circles are present?,counting,easy,3,3,True
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q3,How many squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q4,How many green circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q5,How many orange circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q6,How many purple circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q7,How many purple squares are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q8,What color is the square?,color,easy,purple,purple,True
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q9,What shape is the green object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q10,What shape is the orange object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q11,What shape is on the left?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q12,What color is the object on the left?,spatial,medium,purple,purple,True
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q13,What shape is on the right?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q14,What shape is at the top?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q15,What shape is at the bottom?,spatial,medium,circle,square,False
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q16,What shape is to the right of the purple square?,logical,hard,circle,circle,True
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q17,What shape is to the right of the green circle?,logical,hard,circle,circle,True
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q18,What shape is to the right of the purple circle?,logical,hard,circle,circle,True
+qwen/qwen3.8-27b,IMG_046,data/images/IMG_046.png,Q19,Is there a red circle in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q1,How many shapes are in the image?,counting,easy,6,5,False
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q2,How many circles are present?,counting,easy,3,3,True
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q3,How many squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q4,How many triangles are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q5,How many blue circles are present?,counting,easy,2,3,False
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q6,How many blue triangles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q7,How many orange circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q8,How many purple squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q9,How many purple triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q10,What color is the square?,color,easy,purple,purple,True
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q11,What shape is the orange object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q12,Which object is larger?,size,medium,square,square,True
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q13,What shape is on the left?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q14,What color is the object on the left?,spatial,medium,purple,purple,True
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q15,What shape is on the right?,spatial,medium,triangle,circle,False
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q16,What shape is at the top?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q17,What shape is at the bottom?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q18,What shape is to the right of the purple triangle?,logical,hard,circle,square,False
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q19,What shape is to the right of the purple square?,logical,hard,circle,circle,True
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q20,What shape is to the right of the orange circle?,logical,hard,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_047,data/images/IMG_047.png,Q21,Is there a red triangle in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q1,How many shapes are in the image?,counting,easy,10,10,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q2,How many circles are present?,counting,easy,4,4,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q3,How many squares are present?,counting,easy,3,3,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q4,How many triangles are present?,counting,easy,3,3,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q5,How many green squares are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q6,How many green triangles are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q7,How many orange circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q8,How many orange squares are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q9,How many purple circles are present?,counting,easy,2,2,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q10,How many red circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q11,How many red triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q12,What shape is on the left?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q13,What color is the object on the left?,spatial,medium,purple,purple,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q14,What shape is on the right?,spatial,medium,square,square,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q15,What shape is at the top?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q16,What shape is at the bottom?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q17,What shape is to the right of the orange square?,logical,hard,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q18,What shape is to the right of the orange circle?,logical,hard,circle,square,False
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q19,What shape is to the right of the red triangle?,logical,hard,square,square,True
+qwen/qwen3.8-27b,IMG_048,data/images/IMG_048.png,Q20,Is there a red square in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_049,data/images/IMG_049.png,Q1,How many shapes are in the image?,counting,easy,3,5,False
+qwen/qwen3.8-27b,IMG_049,data/images/IMG_049.png,Q2,How many circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_049,data/images/IMG_049.png,Q3,How many triangles are present?,counting,easy,2,3,False
+qwen/qwen3.8-27b,IMG_049,data/images/IMG_049.png,Q4,How many blue triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_049,data/images/IMG_049.png,Q5,How many yellow circles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_049,data/images/IMG_049.png,Q6,How many yellow triangles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_049,data/images/IMG_049.png,Q7,What color is the circle?,color,easy,yellow,yellow,True
+qwen/qwen3.8-27b,IMG_049,data/images/IMG_049.png,Q8,What shape is the blue object?,shape,easy,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_049,data/images/IMG_049.png,Q9,What shape is on the left?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_049,data/images/IMG_049.png,Q10,What color is the object on the left?,spatial,medium,yellow,yellow,True
+qwen/qwen3.8-27b,IMG_049,data/images/IMG_049.png,Q11,What shape is on the right?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_049,data/images/IMG_049.png,Q12,What shape is at the top?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_049,data/images/IMG_049.png,Q13,What shape is at the bottom?,spatial,medium,circle,triangle,False
+qwen/qwen3.8-27b,IMG_049,data/images/IMG_049.png,Q14,What shape is to the right of the yellow triangle?,logical,hard,circle,triangle,False
+qwen/qwen3.8-27b,IMG_049,data/images/IMG_049.png,Q15,What shape is to the right of the yellow circle?,logical,hard,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_049,data/images/IMG_049.png,Q16,Is there a red triangle in the image?,logical,hard,no,no,True
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q1,How many shapes are in the image?,counting,easy,7,8,False
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q2,How many circles are present?,counting,easy,3,4,False
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q3,How many triangles are present?,counting,easy,4,4,True
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q4,How many blue triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q5,How many green triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q6,How many orange circles are present?,counting,easy,2,3,False
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q7,How many orange triangles are present?,counting,easy,1,2,False
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q8,How many red circles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q9,How many yellow triangles are present?,counting,easy,1,1,True
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q10,What shape is the blue object?,shape,easy,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q11,What shape is the green object?,shape,easy,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q12,What shape is the red object?,shape,easy,circle,circle,True
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q13,What shape is the yellow object?,shape,easy,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q14,What shape is on the left?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q15,What color is the object on the left?,spatial,medium,red,red,True
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q16,What shape is on the right?,spatial,medium,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q17,What shape is at the bottom?,spatial,medium,circle,circle,True
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q18,What shape is to the right of the red circle?,logical,hard,circle,triangle,False
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q19,What shape is to the right of the orange triangle?,logical,hard,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q20,What shape is to the right of the yellow triangle?,logical,hard,triangle,triangle,True
+qwen/qwen3.8-27b,IMG_050,data/images/IMG_050.png,Q21,Is there a red triangle in the image?,logical,hard,no,no,True

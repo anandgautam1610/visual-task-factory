@@ -1,0 +1,118 @@
+{
+  "image_id": "IMG_049",
+  "image_path": "data/images/IMG_049.png",
+  "questions": [
+    {
+      "question_id": "Q1",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many shapes are in the image?",
+      "answer": "3"
+    },
+    {
+      "question_id": "Q2",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many circles are present?",
+      "answer": "1"
+    },
+    {
+      "question_id": "Q3",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many triangles are present?",
+      "answer": "2"
+    },
+    {
+      "question_id": "Q4",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many blue triangles are present?",
+      "answer": "1"
+    },
+    {
+      "question_id": "Q5",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many yellow circles are present?",
+      "answer": "1"
+    },
+    {
+      "question_id": "Q6",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many yellow triangles are present?",
+      "answer": "1"
+    },
+    {
+      "question_id": "Q7",
+      "category": "color",
+      "difficulty": "easy",
+      "question": "What color is the circle?",
+      "answer": "yellow"
+    },
+    {
+      "question_id": "Q8",
+      "category": "shape",
+      "difficulty": "easy",
+      "question": "What shape is the blue object?",
+      "answer": "triangle"
+    },
+    {
+      "question_id": "Q9",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is on the left?",
+      "answer": "triangle"
+    },
+    {
+      "question_id": "Q10",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What color is the object on the left?",
+      "answer": "yellow"
+    },
+    {
+      "question_id": "Q11",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is on the right?",
+      "answer": "triangle"
+    },
+    {
+      "question_id": "Q12",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is at the top?",
+      "answer": "triangle"
+    },
+    {
+      "question_id": "Q13",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is at the bottom?",
+      "answer": "circle"
+    },
+    {
+      "question_id": "Q14",
+      "category": "logical",
+      "difficulty": "hard",
+      "question": "What shape is to the right of the yellow triangle?",
+      "answer": "circle"
+    },
+    {
+      "question_id": "Q15",
+      "category": "logical",
+      "difficulty": "hard",
+      "question": "What shape is to the right of the yellow circle?",
+      "answer": "triangle"
+    },
+    {
+      "question_id": "Q16",
+      "category": "logical",
+      "difficulty": "hard",
+      "question": "Is there a red triangle in the image?",
+      "answer": "no"
+    }
+  ]
+}

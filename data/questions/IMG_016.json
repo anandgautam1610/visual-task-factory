@@ -1,0 +1,160 @@
+{
+  "image_id": "IMG_016",
+  "image_path": "data/images/IMG_016.png",
+  "questions": [
+    {
+      "question_id": "Q1",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many shapes are in the image?",
+      "answer": "5"
+    },
+    {
+      "question_id": "Q2",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many circles are present?",
+      "answer": "3"
+    },
+    {
+      "question_id": "Q3",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many squares are present?",
+      "answer": "1"
+    },
+    {
+      "question_id": "Q4",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many triangles are present?",
+      "answer": "1"
+    },
+    {
+      "question_id": "Q5",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many blue circles are present?",
+      "answer": "2"
+    },
+    {
+      "question_id": "Q6",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many green squares are present?",
+      "answer": "1"
+    },
+    {
+      "question_id": "Q7",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many yellow circles are present?",
+      "answer": "1"
+    },
+    {
+      "question_id": "Q8",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many yellow triangles are present?",
+      "answer": "1"
+    },
+    {
+      "question_id": "Q9",
+      "category": "color",
+      "difficulty": "easy",
+      "question": "What color is the square?",
+      "answer": "green"
+    },
+    {
+      "question_id": "Q10",
+      "category": "color",
+      "difficulty": "easy",
+      "question": "What color is the triangle?",
+      "answer": "yellow"
+    },
+    {
+      "question_id": "Q11",
+      "category": "shape",
+      "difficulty": "easy",
+      "question": "What shape is the green object?",
+      "answer": "square"
+    },
+    {
+      "question_id": "Q12",
+      "category": "size",
+      "difficulty": "medium",
+      "question": "Which object is larger?",
+      "answer": "square"
+    },
+    {
+      "question_id": "Q13",
+      "category": "size",
+      "difficulty": "medium",
+      "question": "Which object is smaller?",
+      "answer": "triangle"
+    },
+    {
+      "question_id": "Q14",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is on the left?",
+      "answer": "triangle"
+    },
+    {
+      "question_id": "Q15",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What color is the object on the left?",
+      "answer": "yellow"
+    },
+    {
+      "question_id": "Q16",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is on the right?",
+      "answer": "circle"
+    },
+    {
+      "question_id": "Q17",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is at the top?",
+      "answer": "circle"
+    },
+    {
+      "question_id": "Q18",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is at the bottom?",
+      "answer": "square"
+    },
+    {
+      "question_id": "Q19",
+      "category": "logical",
+      "difficulty": "hard",
+      "question": "What shape is to the right of the yellow triangle?",
+      "answer": "circle"
+    },
+    {
+      "question_id": "Q20",
+      "category": "logical",
+      "difficulty": "hard",
+      "question": "What shape is to the right of the yellow circle?",
+      "answer": "circle"
+    },
+    {
+      "question_id": "Q21",
+      "category": "logical",
+      "difficulty": "hard",
+      "question": "What shape is to the right of the green square?",
+      "answer": "circle"
+    },
+    {
+      "question_id": "Q22",
+      "category": "logical",
+      "difficulty": "hard",
+      "question": "Is there a red circle in the image?",
+      "answer": "no"
+    }
+  ]
+}

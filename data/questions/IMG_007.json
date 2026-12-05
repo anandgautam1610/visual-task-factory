@@ -1,0 +1,167 @@
+{
+  "image_id": "IMG_007",
+  "image_path": "data/images/IMG_007.png",
+  "questions": [
+    {
+      "question_id": "Q1",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many shapes are in the image?",
+      "answer": "3"
+    },
+    {
+      "question_id": "Q2",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many circles are present?",
+      "answer": "1"
+    },
+    {
+      "question_id": "Q3",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many squares are present?",
+      "answer": "1"
+    },
+    {
+      "question_id": "Q4",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many triangles are present?",
+      "answer": "1"
+    },
+    {
+      "question_id": "Q5",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many orange triangles are present?",
+      "answer": "1"
+    },
+    {
+      "question_id": "Q6",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many purple circles are present?",
+      "answer": "1"
+    },
+    {
+      "question_id": "Q7",
+      "category": "counting",
+      "difficulty": "easy",
+      "question": "How many yellow squares are present?",
+      "answer": "1"
+    },
+    {
+      "question_id": "Q8",
+      "category": "color",
+      "difficulty": "easy",
+      "question": "What color is the circle?",
+      "answer": "purple"
+    },
+    {
+      "question_id": "Q9",
+      "category": "color",
+      "difficulty": "easy",
+      "question": "What color is the square?",
+      "answer": "yellow"
+    },
+    {
+      "question_id": "Q10",
+      "category": "color",
+      "difficulty": "easy",
+      "question": "What color is the triangle?",
+      "answer": "orange"
+    },
+    {
+      "question_id": "Q11",
+      "category": "shape",
+      "difficulty": "easy",
+      "question": "What shape is the orange object?",
+      "answer": "triangle"
+    },
+    {
+      "question_id": "Q12",
+      "category": "shape",
+      "difficulty": "easy",
+      "question": "What shape is the purple object?",
+      "answer": "circle"
+    },
+    {
+      "question_id": "Q13",
+      "category": "shape",
+      "difficulty": "easy",
+      "question": "What shape is the yellow object?",
+      "answer": "square"
+    },
+    {
+      "question_id": "Q14",
+      "category": "size",
+      "difficulty": "medium",
+      "question": "Which object is larger?",
+      "answer": "square"
+    },
+    {
+      "question_id": "Q15",
+      "category": "size",
+      "difficulty": "medium",
+      "question": "Which object is smaller?",
+      "answer": "circle"
+    },
+    {
+      "question_id": "Q16",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is on the left?",
+      "answer": "triangle"
+    },
+    {
+      "question_id": "Q17",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What color is the object on the left?",
+      "answer": "orange"
+    },
+    {
+      "question_id": "Q18",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is on the right?",
+      "answer": "circle"
+    },
+    {
+      "question_id": "Q19",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is at the top?",
+      "answer": "circle"
+    },
+    {
+      "question_id": "Q20",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is at the bottom?",
+      "answer": "triangle"
+    },
+    {
+      "question_id": "Q21",
+      "category": "logical",
+      "difficulty": "hard",
+      "question": "What shape is to the right of the orange triangle?",
+      "answer": "square"
+    },
+    {
+      "question_id": "Q22",
+      "category": "logical",
+      "difficulty": "hard",
+      "question": "What shape is to the right of the yellow square?",
+      "answer": "circle"
+    },
+    {
+      "question_id": "Q23",
+      "category": "logical",
+      "difficulty": "hard",
+      "question": "Is there a red square in the image?",
+      "answer": "no"
+    }
+  ]
+}

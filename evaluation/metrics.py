@@ -30,16 +30,20 @@ NUMBER_WORDS: dict[str, str] = {
     "twenty": "20",
 }
 
+_ARTICLES = {"a", "an", "the"}
 _TRAILING_DECIMAL_ZERO_RE = re.compile(r"\b(\d+)\.0+\b")
 _PUNCTUATION_RE = re.compile(r"[^\w\s]")
+_PREFIX_PHRASE_RE = re.compile(
+    r"^(?:the answer is|answer is|there are|there is|it is|its|i see)\s+"
+)
 
 
 def normalize_answer(answer: Any) -> str:
-    """Normalize an answer for fair comparison.
+    """Normalize an answer for fair VQA comparison.
 
-    Lowercases text, strips trailing '.0' on whole numbers, removes punctuation,
-    converts number words ('zero', 'one'–'twenty') to digit strings, and
-    collapses whitespace.
+    Lowercases text, strips trailing '.0' on whole numbers, removes punctuation
+    and articles ('a', 'an', 'the'), strips common short-sentence prefixes, and
+    converts number words ('zero', 'one'–'twenty') to digit strings.
     """
     if answer is None:
         return ""
@@ -47,17 +51,41 @@ def normalize_answer(answer: Any) -> str:
     text = str(answer).strip().lower()
     text = _TRAILING_DECIMAL_ZERO_RE.sub(r"\1", text)
     text = _PUNCTUATION_RE.sub("", text)
-    tokens = [NUMBER_WORDS.get(token, token) for token in text.split()]
+    text = " ".join(text.split())
+    text = _PREFIX_PHRASE_RE.sub("", text)
+
+    tokens = [
+        NUMBER_WORDS.get(token, token)
+        for token in text.split()
+        if token not in _ARTICLES
+    ]
     return " ".join(tokens)
 
 
 def is_correct(expected: Any, predicted: Any) -> bool:
-    """Return True if normalized expected and predicted answers match."""
+    """Return True if normalized expected and predicted answers match.
+
+    Supports exact normalized equality as well as extracting a matching key
+    phrase/token when the model emits a short sentence instead of a single word.
+    """
+    raw_predicted = str(predicted or "").strip()
+    if raw_predicted.upper().startswith("ERROR:"):
+        return False
+
     norm_expected = normalize_answer(expected)
     norm_predicted = normalize_answer(predicted)
-    if not norm_expected:
+    if not norm_expected or not norm_predicted:
         return False
-    return norm_expected == norm_predicted
+    if norm_expected == norm_predicted:
+        return True
+
+    # Short-sentence fallback: match key phrase/token without matching negated phrases.
+    pred_tokens = norm_predicted.split()
+    if len(pred_tokens) <= 8 and "not" not in pred_tokens:
+        if f" {norm_expected} " in f" {norm_predicted} ":
+            return True
+
+    return False
 
 
 def _aggregate_bucket(rows: list[dict[str, Any]]) -> dict[str, Any]:
