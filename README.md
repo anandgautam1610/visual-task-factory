@@ -1,130 +1,144 @@
-# Visual Task Factory — Synthetic Multimodal Visual Reasoning & Hallucination Benchmark
+# Visual Task Factory — Synthetic Visual Reasoning & Hallucination Benchmark
 
-**Built for the Innodata Frontier AI Hackathon 2026 (Visual Task Factory Track)**
+**Innodata Frontier AI Hackathon 2026 (Visual Task Factory Track)**
 
-Visual Task Factory is a deterministic synthetic vision-language benchmark and interactive failure-diagnostics platform. It programmatically renders **51** controlled 2D geometric scenes (`SAMPLE_01`, `IMG_001`–`IMG_050`) with pixel-verified ground-truth coordinates, compiles **1,069** unambiguous visual QA pairs across counting, spatial, attribute, and logical negative-trap categories, and benchmarks Vision-Language Models (VLMs) with zero ground-truth leakage.
+A deterministic synthetic benchmark for vision-language models (VLMs). It renders controlled 2D scenes of colored shapes, derives question/answer pairs **from the scene metadata**, and evaluates models with the same questions, prompts and image encoding. A Streamlit dashboard shows accuracy with sample sizes and confidence intervals, and classifies every failure into exactly one root-cause bucket.
 
----
-
-## Key Benchmark Results
-
-All metrics below are computed directly from [`data/results/evaluation_results.csv`](data/results/evaluation_results.csv) and [`data/results/summary_metrics.json`](data/results/summary_metrics.json) across **51 scenes**, **1,057 unique questions**, and **1,582 total valid evaluations** (**0** API error rows).
-
-| Model | Provider / Mode | Scenes Evaluated | Questions Evaluated | Overall Accuracy | Strongest Categories | Weakest Categories |
-| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| `gemini-3.1-flash-lite` | Google Gemini SDK (1-Q/call) | 26 (`SAMPLE_01`, `IMG_001`–`IMG_025`) | 530 (`462` correct) | **87.17%** | `shape` (**100.00%**), `color` (**100.00%**), `counting` (**95.76%**) | `logical` (**54.55%**), `size` (**81.82%**) |
-| `gemini-3.5-flash-lite` | Google Gemini SDK (1-Q/call) | 26 (`SAMPLE_01`, `IMG_001`–`IMG_025`) | 533 (`454` correct) | **85.18%** | `shape` (**100.00%**), `color` (**95.00%**), `spatial` (**93.64%**) | `size` (**54.55%**), `logical` (**54.95%**) |
-| `qwen/qwen3.8-27b` | Groq Vision API (Batched JSON) | 25 (`IMG_026`–`IMG_050`) | 519 (`357` correct) | **68.79%** | `color` (**100.00%**), `shape` (**100.00%**), `spatial` (**87.04%**) | `size` (**40.00%**), `counting` (**56.28%**) |
-| **Aggregate Benchmark** | **All Active Models** | **51 / 51** | **1,582 (`1,273` correct)** | **80.47%** | `shape` (**100.00%**), `color` (**98.25%**), `spatial` (**91.72%**) | `logical` (**57.01%**), `size` (**59.38%**) |
-
-### Difficulty-vs-Accuracy Calibration
-
-| Difficulty Tier | Total Evaluations | Correct | Aggregate Accuracy | `gemini-3.1-flash-lite` | `gemini-3.5-flash-lite` | `qwen/qwen3.8-27b` |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Easy** (`counting`, `color`, `shape`) | 896 | 768 | **85.71%** | 96.68% | 94.35% | 65.65% |
-| **Medium** (`size`, `spatial`) | 358 | 318 | **88.83%** | 93.28% | 90.08% | 83.05% |
-| **Hard** (`logical` multi-hop & negative traps) | 328 | 187 | **57.01%** | 54.55% | 54.95% | 61.68% |
-
-### Observed Failure-Mode Breakdown (309 Total Failures)
-
-Every incorrect prediction is automatically classified into a diagnostic bucket in [`dashboard/app.py`](dashboard/app.py) and exportable as hard-negative fine-tuning JSONL:
-
-- **Logical Multi-Hop Failure (`141` failures)**: Relational chaining and negative existence queries drop aggregate accuracy to **57.01%** — e.g., `gemini-3.1-flash-lite` on `IMG_002 Q20` (*"What shape is to the right of the orange square?"* — expected `square`, predicted `none`).
-- **Off-by-One Counting Error (`98` failures)**: Dense multi-object scenes trigger off-by-one enumeration errors — e.g., `gemini-3.1-flash-lite` on `IMG_003 Q1` (*"How many shapes are in the image?"* — expected `11`, predicted `12`); `gemini-3.5-flash-lite` on `IMG_002 Q4` (*"How many triangles are present?"* — expected `3`, predicted `4`).
-- **Format/Reasoning Drift (`29` failures)**: Multi-word or out-of-format responses and larger counting deviations.
-- **Spatial Orientation Flip (`27` failures)**: Left/right/top/bottom misattribution — e.g., `gemini-3.5-flash-lite` on `IMG_007 Q16` (*"What shape is on the left?"* — expected `triangle`, predicted `square`).
-- **Color-Shape Binding Mixup (`14` failures)**: Swapping object attributes or relative sizes — e.g., `gemini-3.5-flash-lite` on `IMG_004 Q10` (*"What color is the triangle?"* — expected `orange`, predicted `yellow`) and `IMG_004 Q13` (*"Which object is smaller?"* — expected `circle`, predicted `triangle`).
+Every answer is **recomputed from metadata by a solver and checked by tests**, so a question can't ship with a wrong or ambiguous answer.
 
 ---
 
-## Dataset & Question Taxonomy
+## Dataset
 
-- **51 Deterministic Scenes**: `SAMPLE_01.png` (`400x400`) and `IMG_001.png`–`IMG_050.png` (`512x512`) generated with non-overlapping placement guarantees (`GAP = 10px`) and pixel-validated center colors (`tests/validate_dataset.py`).
-- **Ground-Truth Scene Metadata (`data/metadata/*.json`)**: Records **348** annotated objects across all 51 scenes (**6.82** objects/scene average) with exact `id`, `type` (`circle`: 129, `square`: 122, `triangle`: 97), `color` (`blue`: 67, `purple`: 67, `green`: 59, `orange`: 59, `yellow`: 53, `red`: 43), `center`, `size`, and `bbox`.
-- **1,069 Grounded VQA Pairs (`data/questions/*.json`)** across **4 core reasoning pillars** (mapped into 6 schema categories):
-  1. **Object Counting (`counting`: 473)**: Total shapes, shape-type counts, and color+shape intersection counts (`easy`).
-  2. **Attribute Recognition (`shape`: 92, `color`: 38, `size`: 22)**: Unambiguous object color/shape identification (`easy`) and strict largest/smallest size comparisons (`medium`).
-  3. **Spatial Relations (`spatial`: 222)**: Leftmost, rightmost, topmost, and bottommost object shape/color queries (`medium`).
-  4. **Hallucination & Negative Traps (`logical`: 222)**: Multi-hop relative positioning (*"What shape is to the right of the `<color> <shape>`?"*) and absent color-shape existence traps (*"Is there a `<color> <shape>` in the image?"* → `no`) (`hard`).
+<!-- DATASET:START -->
+- **Scenes:** 50 deterministic images (512x512); **346** objects in total (6.92 per scene).
+- **Questions:** **1,075** unambiguous QA pairs (21.5 per scene).
+- **Shapes:** `circle` 128, `square` 121, `triangle` 97.
+- **Colors:** `blue` 66, `green` 59, `orange` 59, `purple` 67, `red` 42, `yellow` 53.
+- **Yes/no balance:** `yes` 147 / `no` 147 (50.0% yes).
+
+| Category | Questions | Share |
+| :--- | ---: | ---: |
+| `counting` | 250 | 23.3% |
+| `color` | 150 | 14.0% |
+| `shape` | 150 | 14.0% |
+| `size` | 131 | 12.2% |
+| `spatial` | 194 | 18.0% |
+| `existence` | 200 | 18.6% |
+
+| Difficulty | Questions | Share |
+| :--- | ---: | ---: |
+| `easy` | 208 | 19.3% |
+| `medium` | 573 | 53.3% |
+| `hard` | 294 | 27.3% |
+<!-- DATASET:END -->
+
+### What the questions ask
+
+| Category | Question forms | Why it is unambiguous |
+| :--- | :--- | :--- |
+| `counting` | total shapes; `How many <shape>s are present?` (zero is a valid answer); `How many <color> <shape>s are present?` | exact counts from metadata |
+| `color` / `shape` | `What color is the <shape>?` (only if exactly one such shape); `What shape is the <color> object?`; also with a position word (`leftmost`, `topmost`, ...) | the referent must match exactly one object; position words need a clear winner (centre gap ≥ 25 px) |
+| `size` | `Which is larger, the <A> or the <B>? Answer with the color.` | both anchors unique by (color, shape); decided by **exact rendered pixel area**; area ratio ≥ 1.3 |
+| `spatial` | `What shape / color is on the left / right / top / bottom?`; `Is the <A> to the left of / above the <B>?` | clear winner (≥ 25 px) or bounding boxes separated by ≥ 10 px; the two anchors are randomly swapped so answers are balanced |
+| `existence` | `Is there a <color> <shape> in the image?` | present and absent (color, shape) pairs in equal numbers; objects never overlap, so every listed object is fully visible |
+
+Scenes never contain overlapping objects (`GAP = 10 px`), so geometric area equals visible area.
 
 ---
 
-## System Architecture & Pipeline
+## Benchmark Results
 
-1. **Scene & Question Generation (`image_generator/`, `question_generator/`)**:
-   - `image_generator/generator.py` renders reproducible scenes from fixed seeds into `data/images/` and `data/metadata/`.
-   - `question_generator/questions.py` and `question_generator/validation.py` derive deduplicated, ambiguity-free VQA JSON files into `data/questions/`.
-2. **Multi-Provider Batched VLM Evaluation (`evaluation/model_api.py`, `evaluation/evaluator.py`, `run_eval.py`)**:
-   - **Zero Metadata Leakage**: Sends only the raw image (`PIL.Image` or resized `<=1024px` JPEG base64) and question text (`temperature=0.0`) with strict single-word/digit JSON formatting prompts.
-   - **Multi-Provider + Key Rotation**: Supports Groq (`GROQ_API_KEY`), OpenRouter (`OPENROUTER_API_KEY`), and Google Gemini (`GEMINI_API_KEY`) with comma-separated multi-key rotation, `(10s, 25s, 45s)` backoff on `429`/`5xx`, and batched 1-call-per-image JSON mode (`ask_model_batch`).
-   - **Resume Checkpointing**: Cleans any `ERROR:`/`429` rows, skips already-evaluated scenes across providers, and flushes `data/results/evaluation_results.csv` and `data/results/summary_metrics.json` after every scene.
-3. **Deterministic Answer Normalization (`evaluation/metrics.py`)**:
-   - `normalize_answer()` lowercases text, strips `.0` suffixes on whole numbers, removes punctuation and articles (`a`, `an`, `the`), maps number words (`zero`, `one`–`twenty`) to digits, and supports short-phrase key matching in `is_correct()`.
-4. **Offline-First Streamlit Analytics Dashboard (`dashboard/app.py`)**:
-   - **Tab 1 — AI Evaluation Benchmark**: KPI cards, category & difficulty grouped charts, Failure Root-Cause Taxonomy chart, **Hard-Negative Fine-Tuning JSONL Export** (`st.download_button`), and a paginated Visual Error Inspector with a Pillow **Ground-Truth Bounding-Box & 3x3 Spatial Grid Overlay**.
-   - **Tab 2 — Dataset Explorer (All Scenes)**: Strictly offline viewer across all 51 scenes with search/category/difficulty filters and a **Dataset Quality & Bias Audit** (shape/color balance, average objects/scene, and Difficulty-vs-Accuracy calibration).
+<!-- RESULTS:START -->
+_No benchmark results have been generated for the current question set yet._
+
+Run `python run_eval.py --provider <gemini|groq|openrouter> --models <ids>` and then `python scripts/update_readme.py` to fill this section automatically.
+<!-- RESULTS:END -->
+
+Results are generated by `scripts/update_readme.py` from `data/results/`; nothing in this section is typed by hand.
+The results of the previous, flawed question set are kept only for reference in `data/results_archive/v1_old_question_set/` and are **not comparable** with the current dataset.
+
+### Known limitations
+
+- Small synthetic dataset: flat 2D shapes on a white background; results may not transfer to natural images.
+- Single run per model at temperature 0, so there is no estimate of run-to-run variance.
+- Some per-category/per-difficulty cells have few questions: the dashboard and tables show `n` and a 95% Wilson interval, and mark `n < 30`.
+- Models are only comparable when they ran on the same questions with the same protocol, image encoding and prompt; the harness refuses to mix protocols in one results file.
 
 ---
 
-## Project Folder Structure
+## How it works
+
+1. **Scenes** (`image_generator/generator.py`): each scene has its own `random.Random(seed)` (never global state), so skipping or reordering scenes cannot change other scenes. PNGs are written with Pillow; metadata JSON is written with `\n` line endings and UTF-8 so Windows and Linux match.
+2. **Questions** (`question_generator/`): every question is a small *spec* (`specs.py`) that is both **rendered** to text and **solved** from metadata. Only specs with a single well-defined answer are kept. `validation.py` re-solves every stored question and checks category balance (each of the 6 categories between 10% and 30%) and yes/no balance (45–55% yes).
+3. **Evaluation** (`evaluation/`, `run_eval.py`):
+   - Only the PNG image and the question text are sent to the model (no metadata).
+   - One protocol (`batched` JSON or `single`) and one image encoding (PNG) for every model; temperature, max tokens and a prompt hash are stored in every CSV row.
+   - **Nothing is dropped:** each row has `raw_response`, `parsed_prediction`, `status` (`ok` / `error` / `empty` / `unparsed`) and `error_message`. Failed or missing answers count as wrong; `coverage` is reported next to accuracy.
+   - Re-runs upsert by `(image_id, question_id, model)`. `--retry-errors` re-runs only rows that are not `ok`.
+   - `is_correct()` matches whole tokens only (`unknown` ≠ `no`), rejects negation (`not 3`) and hedges (`square or circle`).
+4. **Failure taxonomy** (`evaluation/taxonomy.py`): every failed row falls in exactly one bucket, in this order: API error / empty → format error → type-specific error (off-by-one or large counting error, false positive / false negative, spatial relation flip, wrong object, size comparison error, attribute mix-up *in scene* vs. attribute hallucination *not in scene*).
+5. **Dashboard** (`dashboard/app.py`): KPI cards and charts show `n` and 95% intervals, flag `n < 30`, and export failed rows as hard-negative JSONL (including the raw response).
+
+---
+
+## Project structure
 
 ```text
 Innovita/
-├── dashboard/
-│   └── app.py                     # Offline-first Streamlit analytics & error inspector
+├── dashboard/app.py               # Streamlit analytics & error inspector
 ├── data/
-│   ├── images/                    # SAMPLE_01.png + IMG_001.png .. IMG_050.png
-│   ├── metadata/                  # Ground-truth object bboxes, centers, colors, sizes
-│   ├── questions/                 # 51 VQA JSON files (1,069 generated questions)
-│   └── results/
-│       ├── evaluation_results.csv # Row-level model predictions (1,582 valid rows)
-│       └── summary_metrics.json   # Aggregated accuracy metrics by model/category/tier
+│   ├── images/                    # IMG_001.png .. IMG_050.png
+│   ├── metadata/                  # ground-truth objects (bbox, center, color, size)
+│   ├── questions/                 # generated QA files (with the spec used to solve each answer)
+│   ├── results/                   # evaluation_results.csv + summary_metrics.json (after a run)
+│   └── results_archive/           # old, non-comparable results
 ├── evaluation/
-│   ├── __init__.py
-│   ├── evaluator.py               # Multi-format loader, checkpointing, batched runner
-│   ├── metrics.py                 # Answer normalization & accuracy aggregation
-│   └── model_api.py               # Groq, OpenRouter, & Gemini clients + key rotation
-├── image_generator/
-│   ├── README.md
-│   └── generator.py               # Deterministic 2D scene renderer
-├── question_generator/
-│   ├── __init__.py
-│   ├── questions.py               # Metadata-to-VQA rule engine
-│   └── validation.py              # Schema validation & deduplication
-├── tests/
-│   ├── test_reproducibility.py
-│   └── validate_dataset.py        # Pixel & bounding-box dataset integrity checks
-├── .gitignore                     # Excludes .env, __pycache__/, *.pyc, .venv/
-├── README.md
-├── requirements.txt
-└── run_eval.py                    # CLI entrypoint for benchmark evaluation
+│   ├── evaluator.py               # loading, resume/upsert runner, CSV + summary
+│   ├── metrics.py                 # normalization, strict is_correct, aggregation
+│   ├── model_api.py               # Gemini / Groq / OpenRouter backends (structured results)
+│   └── taxonomy.py                # failure buckets + Wilson interval
+├── image_generator/generator.py   # deterministic scene renderer
+├── question_generator/            # specs.py (render + solve), questions.py, validation.py
+├── scripts/update_readme.py       # regenerates the numbers in this README
+├── tests/                         # offline pytest suite (no API keys needed)
+├── .github/workflows/tests.yml    # CI: pytest + README check on every push / PR
+├── .env.example                   # placeholders for API keys (copy to .env)
+├── requirements.txt               # pinned runtime dependencies
+├── requirements-dev.txt           # + pytest
+└── run_eval.py                    # CLI for evaluation
 ```
 
 ---
 
-## Quickstart & Deployment
+## Quickstart
 
-### 1. Install Dependencies
 ```bash
-pip install -r requirements.txt
-```
-
-### 2. Launch the Offline Streamlit Dashboard (No API Key Required)
-```bash
-streamlit run dashboard/app.py
+pip install -r requirements-dev.txt
+pytest                              # offline; no API keys needed
+streamlit run dashboard/app.py      # dashboard
 ```
 
-### 3. Re-Run or Resume Evaluations (Optional)
-Create a local `.env` file (excluded from Git via `.gitignore`) with one or more provider keys:
-```env
-GROQ_API_KEY=your_groq_key
-OPENROUTER_API_KEY=your_openrouter_key
-GEMINI_API_KEY=your_gemini_key
-```
-Run the evaluation pipeline:
+Regenerate the dataset (deterministic):
+
 ```bash
-python run_eval.py
+python image_generator/generator.py
+python question_generator/questions.py
+pytest
 ```
+
+Evaluate models. Copy `.env.example` to `.env` and fill in keys (never commit or zip `.env`):
+
+```bash
+python run_eval.py --provider gemini --models gemini-3.1-flash-lite --limit 2    # smoke test on 2 scenes
+python run_eval.py --provider gemini --models gemini-3.1-flash-lite,gemini-3.5-flash-lite
+python run_eval.py --provider groq   --models qwen/qwen3.8-27b                  # same protocol, same questions
+python run_eval.py --retry-errors --provider gemini --models gemini-3.1-flash-lite
+python run_eval.py --summarize-only                                              # rebuild summary_metrics.json from the CSV
+python scripts/update_readme.py                                                  # refresh README numbers
+```
+
+Use the same `--protocol` for every model you want to compare.
 
 ---
 

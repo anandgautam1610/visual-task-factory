@@ -7,189 +7,312 @@
       "category": "counting",
       "difficulty": "easy",
       "question": "How many shapes are in the image?",
-      "answer": "7"
+      "answer": "7",
+      "spec": {
+        "kind": "count_total"
+      }
     },
     {
       "question_id": "Q2",
       "category": "counting",
       "difficulty": "easy",
       "question": "How many circles are present?",
-      "answer": "2"
+      "answer": "2",
+      "spec": {
+        "kind": "count_type",
+        "type": "circle"
+      }
     },
     {
       "question_id": "Q3",
       "category": "counting",
       "difficulty": "easy",
-      "question": "How many squares are present?",
-      "answer": "4"
+      "question": "How many triangles are present?",
+      "answer": "1",
+      "spec": {
+        "kind": "count_type",
+        "type": "triangle"
+      }
     },
     {
       "question_id": "Q4",
       "category": "counting",
-      "difficulty": "easy",
-      "question": "How many triangles are present?",
-      "answer": "1"
+      "difficulty": "medium",
+      "question": "How many yellow triangles are present?",
+      "answer": "1",
+      "spec": {
+        "kind": "count_combo",
+        "color": "yellow",
+        "type": "triangle"
+      }
     },
     {
       "question_id": "Q5",
       "category": "counting",
-      "difficulty": "easy",
-      "question": "How many blue circles are present?",
-      "answer": "1"
+      "difficulty": "medium",
+      "question": "How many yellow squares are present?",
+      "answer": "1",
+      "spec": {
+        "kind": "count_combo",
+        "color": "yellow",
+        "type": "square"
+      }
     },
     {
       "question_id": "Q6",
-      "category": "counting",
-      "difficulty": "easy",
-      "question": "How many green squares are present?",
-      "answer": "1"
+      "category": "color",
+      "difficulty": "medium",
+      "question": "What color is the topmost circle?",
+      "answer": "purple",
+      "spec": {
+        "kind": "color_of",
+        "ref": {
+          "by": "extreme",
+          "type": "circle",
+          "extreme": "topmost"
+        }
+      }
     },
     {
       "question_id": "Q7",
-      "category": "counting",
-      "difficulty": "easy",
-      "question": "How many orange squares are present?",
-      "answer": "1"
+      "category": "color",
+      "difficulty": "medium",
+      "question": "What color is the largest circle?",
+      "answer": "blue",
+      "spec": {
+        "kind": "color_of",
+        "ref": {
+          "by": "extreme",
+          "type": "circle",
+          "extreme": "largest"
+        }
+      }
     },
     {
       "question_id": "Q8",
-      "category": "counting",
-      "difficulty": "easy",
-      "question": "How many purple circles are present?",
-      "answer": "1"
+      "category": "color",
+      "difficulty": "medium",
+      "question": "What color is the topmost square?",
+      "answer": "purple",
+      "spec": {
+        "kind": "color_of",
+        "ref": {
+          "by": "extreme",
+          "type": "square",
+          "extreme": "topmost"
+        }
+      }
     },
     {
       "question_id": "Q9",
-      "category": "counting",
-      "difficulty": "easy",
-      "question": "How many purple squares are present?",
-      "answer": "1"
+      "category": "shape",
+      "difficulty": "medium",
+      "question": "What shape is the rightmost yellow object?",
+      "answer": "square",
+      "spec": {
+        "kind": "shape_of",
+        "ref": {
+          "by": "extreme",
+          "color": "yellow",
+          "extreme": "rightmost"
+        }
+      }
     },
     {
       "question_id": "Q10",
-      "category": "counting",
-      "difficulty": "easy",
-      "question": "How many yellow squares are present?",
-      "answer": "1"
+      "category": "shape",
+      "difficulty": "medium",
+      "question": "What shape is the leftmost yellow object?",
+      "answer": "triangle",
+      "spec": {
+        "kind": "shape_of",
+        "ref": {
+          "by": "extreme",
+          "color": "yellow",
+          "extreme": "leftmost"
+        }
+      }
     },
     {
       "question_id": "Q11",
-      "category": "counting",
-      "difficulty": "easy",
-      "question": "How many yellow triangles are present?",
-      "answer": "1"
-    },
-    {
-      "question_id": "Q12",
-      "category": "color",
-      "difficulty": "easy",
-      "question": "What color is the triangle?",
-      "answer": "yellow"
-    },
-    {
-      "question_id": "Q13",
-      "category": "shape",
-      "difficulty": "easy",
-      "question": "What shape is the blue object?",
-      "answer": "circle"
-    },
-    {
-      "question_id": "Q14",
-      "category": "shape",
-      "difficulty": "easy",
-      "question": "What shape is the green object?",
-      "answer": "square"
-    },
-    {
-      "question_id": "Q15",
       "category": "shape",
       "difficulty": "easy",
       "question": "What shape is the orange object?",
-      "answer": "square"
+      "answer": "square",
+      "spec": {
+        "kind": "shape_of",
+        "ref": {
+          "by": "color",
+          "color": "orange"
+        }
+      }
+    },
+    {
+      "question_id": "Q12",
+      "category": "size",
+      "difficulty": "medium",
+      "question": "Which is smaller, the orange square or the purple circle? Answer with the color.",
+      "answer": "purple",
+      "spec": {
+        "kind": "size_cmp",
+        "a": {
+          "color": "orange",
+          "type": "square"
+        },
+        "b": {
+          "color": "purple",
+          "type": "circle"
+        },
+        "which": "smaller"
+      }
+    },
+    {
+      "question_id": "Q13",
+      "category": "size",
+      "difficulty": "medium",
+      "question": "Which is smaller, the purple square or the orange square? Answer with the color.",
+      "answer": "purple",
+      "spec": {
+        "kind": "size_cmp",
+        "a": {
+          "color": "purple",
+          "type": "square"
+        },
+        "b": {
+          "color": "orange",
+          "type": "square"
+        },
+        "which": "smaller"
+      }
+    },
+    {
+      "question_id": "Q14",
+      "category": "size",
+      "difficulty": "medium",
+      "question": "Which is larger, the green square or the yellow triangle? Answer with the color.",
+      "answer": "green",
+      "spec": {
+        "kind": "size_cmp",
+        "a": {
+          "color": "green",
+          "type": "square"
+        },
+        "b": {
+          "color": "yellow",
+          "type": "triangle"
+        },
+        "which": "larger"
+      }
+    },
+    {
+      "question_id": "Q15",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is on the left?",
+      "answer": "square",
+      "spec": {
+        "kind": "position",
+        "axis": "left",
+        "ask": "shape"
+      }
     },
     {
       "question_id": "Q16",
       "category": "spatial",
       "difficulty": "medium",
-      "question": "What shape is on the left?",
-      "answer": "square"
+      "question": "What shape is on the right?",
+      "answer": "square",
+      "spec": {
+        "kind": "position",
+        "axis": "right",
+        "ask": "shape"
+      }
     },
     {
       "question_id": "Q17",
       "category": "spatial",
-      "difficulty": "medium",
-      "question": "What color is the object on the left?",
-      "answer": "orange"
+      "difficulty": "hard",
+      "question": "Is the purple circle to the left of the orange square?",
+      "answer": "no",
+      "spec": {
+        "kind": "relation",
+        "rel": "left_of",
+        "a": {
+          "color": "purple",
+          "type": "circle"
+        },
+        "b": {
+          "color": "orange",
+          "type": "square"
+        }
+      }
     },
     {
       "question_id": "Q18",
       "category": "spatial",
-      "difficulty": "medium",
-      "question": "What shape is on the right?",
-      "answer": "square"
+      "difficulty": "hard",
+      "question": "Is the yellow triangle to the left of the yellow square?",
+      "answer": "yes",
+      "spec": {
+        "kind": "relation",
+        "rel": "left_of",
+        "a": {
+          "color": "yellow",
+          "type": "triangle"
+        },
+        "b": {
+          "color": "yellow",
+          "type": "square"
+        }
+      }
     },
     {
       "question_id": "Q19",
-      "category": "spatial",
-      "difficulty": "medium",
-      "question": "What shape is at the top?",
-      "answer": "square"
+      "category": "existence",
+      "difficulty": "hard",
+      "question": "Is there a purple circle in the image?",
+      "answer": "yes",
+      "spec": {
+        "kind": "exists",
+        "color": "purple",
+        "type": "circle"
+      }
     },
     {
       "question_id": "Q20",
-      "category": "spatial",
-      "difficulty": "medium",
-      "question": "What shape is at the bottom?",
-      "answer": "circle"
+      "category": "existence",
+      "difficulty": "hard",
+      "question": "Is there a green square in the image?",
+      "answer": "yes",
+      "spec": {
+        "kind": "exists",
+        "color": "green",
+        "type": "square"
+      }
     },
     {
       "question_id": "Q21",
-      "category": "logical",
+      "category": "existence",
       "difficulty": "hard",
-      "question": "What shape is to the right of the orange square?",
-      "answer": "triangle"
+      "question": "Is there a yellow circle in the image?",
+      "answer": "no",
+      "spec": {
+        "kind": "exists",
+        "color": "yellow",
+        "type": "circle"
+      }
     },
     {
       "question_id": "Q22",
-      "category": "logical",
+      "category": "existence",
       "difficulty": "hard",
-      "question": "What shape is to the right of the yellow triangle?",
-      "answer": "square"
-    },
-    {
-      "question_id": "Q23",
-      "category": "logical",
-      "difficulty": "hard",
-      "question": "What shape is to the right of the purple square?",
-      "answer": "circle"
-    },
-    {
-      "question_id": "Q24",
-      "category": "logical",
-      "difficulty": "hard",
-      "question": "What shape is to the right of the purple circle?",
-      "answer": "square"
-    },
-    {
-      "question_id": "Q25",
-      "category": "logical",
-      "difficulty": "hard",
-      "question": "What shape is to the right of the yellow square?",
-      "answer": "circle"
-    },
-    {
-      "question_id": "Q26",
-      "category": "logical",
-      "difficulty": "hard",
-      "question": "What shape is to the right of the blue circle?",
-      "answer": "square"
-    },
-    {
-      "question_id": "Q27",
-      "category": "logical",
-      "difficulty": "hard",
-      "question": "Is there a red square in the image?",
-      "answer": "no"
+      "question": "Is there a green triangle in the image?",
+      "answer": "no",
+      "spec": {
+        "kind": "exists",
+        "color": "green",
+        "type": "triangle"
+      }
     }
   ]
 }

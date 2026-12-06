@@ -1,13 +1,27 @@
-"""Visual Task Factory evaluation pipeline package."""
+"""Visual Task Factory evaluation pipeline package.
 
-from evaluation.evaluator import ensure_sample_data, load_question_records, run_evaluation
+Importing this package does NOT require the Gemini SDK: ``google-genai`` is only
+imported when a Gemini backend is actually used.
+"""
+
+from evaluation.evaluator import (
+    build_question_index,
+    ensure_sample_data,
+    load_question_records,
+    load_results_csv,
+    run_evaluation,
+    summarize_results,
+)
 from evaluation.metrics import compute_summary_metrics, is_correct, normalize_answer
 from evaluation.model_api import (
     DEFAULT_MODELS,
     PRIMARY_MODEL,
+    PROMPT_VERSION,
     SYSTEM_PROMPT,
+    BatchResult,
     GeminiClientPool,
     GroqClient,
+    ModelResult,
     OpenRouterClient,
     ask_model,
     ask_model_batch,
@@ -23,17 +37,22 @@ from evaluation.model_api import (
     parse_groq_keys,
     parse_openrouter_keys,
     query_model,
+    run_config,
 )
 
 __all__ = [
+    "BatchResult",
     "DEFAULT_MODELS",
     "GeminiClientPool",
     "GroqClient",
+    "ModelResult",
     "OpenRouterClient",
     "PRIMARY_MODEL",
+    "PROMPT_VERSION",
     "SYSTEM_PROMPT",
     "ask_model",
     "ask_model_batch",
+    "build_question_index",
     "compute_summary_metrics",
     "create_client",
     "create_groq_client",
@@ -45,11 +64,14 @@ __all__ = [
     "ensure_sample_data",
     "is_correct",
     "load_question_records",
+    "load_results_csv",
     "normalize_answer",
     "parse_api_keys",
     "parse_batch_json_response",
     "parse_groq_keys",
     "parse_openrouter_keys",
     "query_model",
+    "run_config",
     "run_evaluation",
+    "summarize_results",
 ]

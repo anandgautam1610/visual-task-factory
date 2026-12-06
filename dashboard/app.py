@@ -18,51 +18,26 @@ import streamlit as st
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))  # `streamlit run dashboard/app.py` puts only dashboard/ on the path
+
+from evaluation.taxonomy import (  # noqa: E402
+    FAILURE_BUCKETS,
+    classify_failure as _classify_failure,
+    format_pct,
+    scene_attributes,
+    wilson_interval,
+)
 RESULTS_CSV_PATH = ROOT_DIR / "data" / "results" / "evaluation_results.csv"
 SUMMARY_JSON_PATH = ROOT_DIR / "data" / "results" / "summary_metrics.json"
 QUESTIONS_DIR = ROOT_DIR / "data" / "questions"
 IMAGES_DIR = ROOT_DIR / "data" / "images"
 METADATA_DIR = ROOT_DIR / "data" / "metadata"
 
-CATEGORY_ORDER = ["counting", "color", "shape", "size", "spatial", "logical"]
+CATEGORY_ORDER = ["counting", "color", "shape", "size", "spatial", "existence"]
 DIFFICULTY_ORDER = ["easy", "medium", "hard"]
 PALETTE = ["#2563eb", "#10b981", "#f59e0b", "#8b5cf6", "#ef4444", "#06b6d4"]
 PAGE_SIZE = 10
-
-FAILURE_BUCKETS = [
-    "Off-by-One Counting Error",
-    "Spatial Orientation Flip",
-    "Color-Shape Binding Mixup",
-    "Logical Multi-Hop Failure",
-    "Format/Reasoning Drift",
-]
-
-_WORD_TO_INT: dict[str, int] = {
-    "zero": 0,
-    "one": 1,
-    "two": 2,
-    "three": 3,
-    "four": 4,
-    "five": 5,
-    "six": 6,
-    "seven": 7,
-    "eight": 8,
-    "nine": 9,
-    "ten": 10,
-    "eleven": 11,
-    "twelve": 12,
-    "thirteen": 13,
-    "fourteen": 14,
-    "fifteen": 15,
-    "sixteen": 16,
-    "seventeen": 17,
-    "eighteen": 18,
-    "nineteen": 19,
-    "twenty": 20,
-}
-
-_PUNCT_RE = re.compile(r"[^\w\s]")
-
 
 st.set_page_config(
     page_title="Visual Task Factory — AI Evaluation",
@@ -71,64 +46,39 @@ st.set_page_config(
 )
 
 
-def _parse_number(text: str) -> int | None:
-    """Parse an integer or number word ('zero'..'twenty') from a short answer."""
-    cleaned = _PUNCT_RE.sub("", text.strip().lower())
-    if cleaned in _WORD_TO_INT:
-        return _WORD_TO_INT[cleaned]
-    if cleaned.isdigit():
-        return int(cleaned)
-    return None
-
-
 def classify_failure(row: dict[str, Any] | pd.Series) -> str:
-    """Categorize a failed prediction into a specific diagnostic root-cause bucket."""
-    category = str(row.get("category") or "").strip().lower()
-    expected = str(row.get("expected") or "").strip().lower()
-    predicted_raw = str(row.get("predicted") or "").strip()
-    predicted = _PUNCT_RE.sub("", predicted_raw.lower()).strip()
-    pred_tokens = predicted.split()
-
-    if not predicted or len(pred_tokens) > 2 or predicted_raw.upper().startswith("ERROR:"):
-        return "Format/Reasoning Drift"
-
-    if category == "counting":
-        exp_num = _parse_number(expected)
-        pred_num = _parse_number(predicted)
-        if exp_num is not None and pred_num is not None and abs(exp_num - pred_num) == 1:
-            return "Off-by-One Counting Error"
-        return "Format/Reasoning Drift"
-
-    if category == "spatial":
-        return "Spatial Orientation Flip"
-
-    if category == "logical":
-        return "Logical Multi-Hop Failure"
-
-    if category in ("color", "shape", "size"):
-        return "Color-Shape Binding Mixup"
-
-    return "Format/Reasoning Drift"
+    """Failure bucket for one failed row (uses the real scene metadata when available)."""
+    meta = load_scene_metadata(str(row.get("image_id") or ""))
+    return _classify_failure(row, scene_attributes(meta))
 
 
 @st.cache_data(ttl=60, show_spinner=False)
 def load_results(csv_path: str) -> pd.DataFrame:
-    """Load evaluation_results.csv, drop ERROR:/429 rows, and classify failures."""
-    df = pd.read_csv(csv_path)
-    if "correct" in df.columns:
-        df["correct"] = df["correct"].astype(bool)
-    if "predicted" in df.columns:
-        pred_str = df["predicted"].fillna("").astype(str).str.strip()
-        is_error_row = pred_str.str.upper().str.startswith("ERROR:") | pred_str.str.contains(
-            "429", case=False, na=False
-        )
-        df = df[~is_error_row].copy()
+    """Load evaluation_results.csv KEEPING every row (failed ones included) and classify failures.
 
-    if not df.empty:
-        df["failure_category"] = [
-            "PASS" if bool(row["correct"]) else classify_failure(row)
-            for _, row in df.iterrows()
-        ]
+    Rows with status != "ok" (error / empty / unparsed) stay in the table and count as
+    wrong, so accuracy is never inflated by silently dropped answers.
+    """
+    df = pd.read_csv(csv_path, keep_default_na=False)
+    if df.empty:
+        return df
+    if "parsed_prediction" not in df.columns:  # legacy file written by the old pipeline
+        legacy = df["predicted"].astype(str) if "predicted" in df.columns else ""
+        df["parsed_prediction"] = legacy
+        df["raw_response"] = legacy
+        bad = df["parsed_prediction"].str.strip().eq("") | df["parsed_prediction"].str.upper().str.startswith("ERROR:")
+        df["status"] = bad.map({True: "error", False: "ok"})
+    if "status" not in df.columns:
+        df["status"] = "ok"
+    df["status"] = df["status"].replace("", "ok")
+    if "error_message" not in df.columns:
+        df["error_message"] = ""
+    df["correct"] = df["correct"].astype(str).str.strip().str.lower().eq("true")
+
+    df["failure_category"] = [
+        "PASS" if bool(row["correct"]) else classify_failure(row)
+        for _, row in df.iterrows()
+    ]
     return df
 
 
@@ -414,10 +364,14 @@ def compute_filtered_kpis(
         if not model_df.empty:
             correct_count = int(model_df["correct"].sum())
             total_count = len(model_df)
+            lo, hi = wilson_interval(correct_count, total_count)
             model_stats[model_name] = {
                 "accuracy": round((correct_count / total_count) * 100.0, 1),
                 "correct": correct_count,
                 "total": total_count,
+                "answered_ok": int((model_df["status"] == "ok").sum()),
+                "ci_low": round(lo * 100.0, 1),
+                "ci_high": round(hi * 100.0, 1),
             }
 
     total_images = int(filtered["image_id"].nunique())
@@ -433,11 +387,14 @@ def compute_grouped_accuracy(
     group_col: str,
 ) -> pd.DataFrame:
     """Compute grouped accuracy (%) per model with a 60s cache."""
-    return (
-        filtered_df.groupby([group_col, "model"], as_index=False)["correct"]
-        .mean()
-        .assign(accuracy=lambda d: (d["correct"] * 100.0).round(1))
+    grouped = filtered_df.groupby([group_col, "model"], as_index=False).agg(
+        correct_n=("correct", "sum"), n=("correct", "size")
     )
+    grouped["accuracy"] = (grouped["correct_n"] / grouped["n"] * 100.0).round(1)
+    grouped["label"] = [
+        f"{acc:.1f}%{' ⚠' if n < 30 else ''}<br>n={n}" for acc, n in zip(grouped["accuracy"], grouped["n"])
+    ]
+    return grouped
 
 
 @st.cache_data(ttl=60, show_spinner=False)
@@ -462,7 +419,9 @@ def build_hard_negatives_jsonl(failed_df: pd.DataFrame) -> str:
             "image_path": str(row.get("image_path") or ""),
             "question": str(row.get("question") or ""),
             "ground_truth": str(row.get("expected") or ""),
-            "failed_model_prediction": str(row.get("predicted") or ""),
+            "failed_model_prediction": str(row.get("parsed_prediction") or ""),
+            "raw_response": str(row.get("raw_response") or ""),
+            "status": str(row.get("status") or "ok"),
             "failure_category": str(row.get("failure_category") or classify_failure(row)),
         }
         lines.append(json.dumps(record, ensure_ascii=False))
@@ -503,13 +462,14 @@ def _build_grouped_accuracy_chart(
         y="accuracy",
         color="model",
         barmode="group",
-        text="accuracy",
+        text="label",
+        hover_data={"n": True, "correct_n": True, "label": False},
         category_orders={group_col: categories},
         color_discrete_map=color_map,
-        title=title,
-        labels={group_col: x_label, "accuracy": "Accuracy (%)", "model": "Model"},
+        title=title + "  (⚠ = n < 30)",
+        labels={group_col: x_label, "accuracy": "Accuracy (%)", "model": "Model", "n": "Questions (n)", "correct_n": "Correct"},
     )
-    fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
+    fig.update_traces(textposition="outside")
     fig.update_layout(
         yaxis=dict(range=[0, 112], ticksuffix="%"),
         legend_title_text="Model",
@@ -539,7 +499,7 @@ def _render_qa_table(image_df: pd.DataFrame) -> None:
             f"<td><code>{html.escape(str(row['category']))}</code></td>"
             f"<td><strong>{html.escape(str(row['expected']))}</strong></td>"
             f"<td><code>{html.escape(str(row['model']))}</code>: "
-            f"{html.escape(str(row['predicted']))}</td>"
+            f"{html.escape(str(row.get('parsed_prediction') or '(' + str(row.get('status', 'ok')) + ')'))}</td>"
             f"<td>{failure_cat}</td>"
             f"<td style='text-align:center;'>"
             f"<span style='background:{badge_bg};color:{badge_fg};"
@@ -604,9 +564,8 @@ def _render_benchmark_tab(
 
     if df.empty:
         st.info(
-            "No valid model predictions in `data/results/evaluation_results.csv` "
-            "(legacy `ERROR:` / `429` rows were filtered out). Click **Run Live Evaluation** "
-            "in the sidebar to generate clean benchmark results."
+            "`data/results/evaluation_results.csv` has no rows. Run "
+            "`python run_eval.py --provider <gemini|groq|openrouter> --models <ids>` first."
         )
         return
 
@@ -630,7 +589,11 @@ def _render_benchmark_tab(
         stats = model_stats.get(model_name)
         if stats:
             label_val = f"{stats['accuracy']:.1f}%"
-            help_text = f"{stats['correct']} / {stats['total']} correct"
+            help_text = (
+                f"{stats['correct']} / {stats['total']} correct | 95% CI "
+                f"{stats['ci_low']:.0f}–{stats['ci_high']:.0f}% | answered ok: "
+                f"{stats['answered_ok']}/{stats['total']} (unanswered count as wrong)"
+            )
         elif model_name in summary.get("by_model", {}):
             acc = summary["by_model"][model_name]["overall"]["accuracy"] * 100.0
             label_val = f"{acc:.1f}%"
@@ -668,7 +631,7 @@ def _render_benchmark_tab(
             title="Model Accuracy (%) by Question Category",
             x_label="Category",
         )
-        st.plotly_chart(cat_fig, use_container_width=True)
+        st.plotly_chart(cat_fig, width="stretch")
 
     with chart_col2:
         diff_grouped = compute_grouped_accuracy(filtered_df, "difficulty")
@@ -680,7 +643,7 @@ def _render_benchmark_tab(
             title="Model Accuracy (%) by Difficulty Level",
             x_label="Difficulty",
         )
-        st.plotly_chart(diff_fig, use_container_width=True)
+        st.plotly_chart(diff_fig, width="stretch")
 
     st.divider()
 
@@ -716,7 +679,7 @@ def _render_benchmark_tab(
                 },
             )
             fail_fig.update_layout(margin=dict(t=45, b=25, l=20, r=20), height=320)
-            st.plotly_chart(fail_fig, use_container_width=True)
+            st.plotly_chart(fail_fig, width="stretch")
 
     with tax_col2:
         st.markdown("#### Fine-Tuning Export")
@@ -732,7 +695,7 @@ def _render_benchmark_tab(
             file_name="hard_negatives_finetuning.jsonl",
             mime="application/x-ndjson",
             disabled=failed_df.empty,
-            use_container_width=True,
+            width="stretch",
         )
 
     st.divider()
@@ -801,7 +764,7 @@ def _render_benchmark_tab(
                 st.image(
                     img.convert("RGB"),
                     caption=f"{selected_image_id} ({raw_path})",
-                    use_container_width=True,
+                    width="stretch",
                 )
         else:
             st.error(f"Image file not found: `{raw_path}`")
@@ -870,7 +833,7 @@ def _render_dataset_explorer_tab(
                 labels={"category": "Category", "count": "Questions", "difficulty": "Difficulty"},
             )
             cat_fig.update_layout(margin=dict(t=50, b=30, l=20, r=20), height=340)
-            st.plotly_chart(cat_fig, use_container_width=True)
+            st.plotly_chart(cat_fig, width="stretch")
 
         with c_col2:
             ordered_diffs = _ordered_values(
@@ -897,7 +860,7 @@ def _render_dataset_explorer_tab(
                 margin=dict(t=50, b=30, l=20, r=20),
                 height=340,
             )
-            st.plotly_chart(diff_fig, use_container_width=True)
+            st.plotly_chart(diff_fig, width="stretch")
 
     # --- Dataset Quality & Bias Audit ---
     with st.expander("Dataset Quality & Bias Audit", expanded=True):
@@ -925,7 +888,7 @@ def _render_dataset_explorer_tab(
                     margin=dict(t=45, b=25, l=15, r=15),
                     height=320,
                 )
-                st.plotly_chart(shape_fig, use_container_width=True)
+                st.plotly_chart(shape_fig, width="stretch")
 
         with a_col2:
             if not color_df.empty:
@@ -944,7 +907,7 @@ def _render_dataset_explorer_tab(
                     margin=dict(t=45, b=25, l=15, r=15),
                     height=320,
                 )
-                st.plotly_chart(color_fig, use_container_width=True)
+                st.plotly_chart(color_fig, width="stretch")
 
         with a_col3:
             if not eval_df.empty:
@@ -972,7 +935,7 @@ def _render_dataset_explorer_tab(
                     margin=dict(t=45, b=25, l=15, r=15),
                     height=320,
                 )
-                st.plotly_chart(calib_fig, use_container_width=True)
+                st.plotly_chart(calib_fig, width="stretch")
             else:
                 st.info("Run an evaluation to view Difficulty-vs-Accuracy calibration.")
 
@@ -1052,7 +1015,7 @@ def _render_dataset_explorer_tab(
                 st.image(
                     img.convert("RGB"),
                     caption=f"{selected_scene_id} ({scene['image_path']})",
-                    use_container_width=True,
+                    width="stretch",
                 )
         else:
             st.error(f"Image not found: `{scene['image_path']}`")
@@ -1080,7 +1043,7 @@ def _render_dataset_explorer_tab(
         st.caption(
             f"Showing {len(display_df)} of {len(scene_q_df)} questions for {selected_scene_id}."
         )
-        st.dataframe(display_df, use_container_width=True, hide_index=True)
+        st.dataframe(display_df, width="stretch", hide_index=True)
 
 
 def main() -> None:
@@ -1117,7 +1080,7 @@ def main() -> None:
     # --- Sidebar Controls ---
     with st.sidebar:
         st.header("Controls")
-        if st.button("Run Live Evaluation", type="primary", use_container_width=True):
+        if st.button("Run Live Evaluation", type="primary", width="stretch"):
             with st.spinner("Running run_eval.py..."):
                 ok, output = run_live_evaluation()
             if ok:

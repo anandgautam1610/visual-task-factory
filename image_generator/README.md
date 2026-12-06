@@ -1,80 +1,13 @@
+# image_generator
 
-# Visual Task Factory - Member 1
-## Image Generation and Ground Truth Dataset
+Deterministic renderer for the benchmark scenes. See the main `README.md` for the full pipeline.
 
-### 1. Overview
-This module generates synthetic visual reasoning images
-and their corresponding ground-truth metadata.
+```bash
+python image_generator/generator.py     # writes data/images/IMG_001..050.png and data/metadata/*.json
+```
 
-### 2. Technologies
-- Python
-- Pillow
-- NumPy
-- JSON
-
-### 3. Project Structure
-
-visual-task-factory/
-├── image_generator/
-│   └── generator.py
-├── data/
-│   ├── images/
-│   └── metadata/
-├── tests/
-│   ├── validate_dataset.py
-│   └── test_reproducibility.py
-└── requirements.txt
-
-### 4. Generated Dataset
-- Total images: 50
-- Image dimensions: 512 x 512
-- Formats: PNG and JSON
-- Shapes: Circle, Square, Triangle
-- Colours: Red, Blue, Green, Yellow, Orange, Purple
-- Difficulty: Easy, Medium, Hard
-
-### 5. Metadata Fields
-Each JSON file contains:
-- image_id
-- image_path
-- seed
-- difficulty
-- canvas_size
-- objects
-
-Each object contains:
-- id
-- type
-- color
-- center
-- size
-- bbox
-
-### 6. How to Run
-
-Install dependencies:
-
-pip install -r requirements.txt
-
-Generate images:
-
-python image_generator/generator.py
-
-Validate dataset:
-
-python tests/validate_dataset.py
-
-Test reproducibility:
-
-python tests/test_reproducibility.py
-
-### 7. Validation
-The current dataset contains 50 PNG images and
-50 corresponding JSON metadata files.
-
-All current automated validation checks passed.
-The reproducibility test also passed for all 100 files.
-
-### 8. Output
-Images are stored in data/images/
-Metadata is stored in data/metadata/
+- 50 scenes, 512x512, shapes `circle` / `square` / `triangle`, colors red / blue / green / yellow / orange / purple.
+- Difficulty cycles easy -> medium -> hard (3-5, 6-8, 9-12 objects).
+- Every scene uses its own `random.Random(42 + index)`; output is identical on any OS (pixels and JSON content).
+- Objects are separated by at least 10 px, so nothing is occluded.
+- Metadata per object: `id`, `type`, `color`, `center`, `size` (bbox side), `bbox`.

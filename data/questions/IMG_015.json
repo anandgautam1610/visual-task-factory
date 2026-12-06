@@ -7,161 +7,311 @@
       "category": "counting",
       "difficulty": "easy",
       "question": "How many shapes are in the image?",
-      "answer": "9"
+      "answer": "9",
+      "spec": {
+        "kind": "count_total"
+      }
     },
     {
       "question_id": "Q2",
       "category": "counting",
       "difficulty": "easy",
-      "question": "How many circles are present?",
-      "answer": "3"
+      "question": "How many squares are present?",
+      "answer": "1",
+      "spec": {
+        "kind": "count_type",
+        "type": "square"
+      }
     },
     {
       "question_id": "Q3",
       "category": "counting",
       "difficulty": "easy",
-      "question": "How many squares are present?",
-      "answer": "1"
+      "question": "How many triangles are present?",
+      "answer": "5",
+      "spec": {
+        "kind": "count_type",
+        "type": "triangle"
+      }
     },
     {
       "question_id": "Q4",
       "category": "counting",
-      "difficulty": "easy",
-      "question": "How many triangles are present?",
-      "answer": "5"
+      "difficulty": "medium",
+      "question": "How many purple triangles are present?",
+      "answer": "1",
+      "spec": {
+        "kind": "count_combo",
+        "color": "purple",
+        "type": "triangle"
+      }
     },
     {
       "question_id": "Q5",
       "category": "counting",
-      "difficulty": "easy",
-      "question": "How many blue triangles are present?",
-      "answer": "1"
+      "difficulty": "medium",
+      "question": "How many orange squares are present?",
+      "answer": "1",
+      "spec": {
+        "kind": "count_combo",
+        "color": "orange",
+        "type": "square"
+      }
     },
     {
       "question_id": "Q6",
-      "category": "counting",
-      "difficulty": "easy",
-      "question": "How many green triangles are present?",
-      "answer": "2"
+      "category": "color",
+      "difficulty": "medium",
+      "question": "What color is the topmost triangle?",
+      "answer": "green",
+      "spec": {
+        "kind": "color_of",
+        "ref": {
+          "by": "extreme",
+          "type": "triangle",
+          "extreme": "topmost"
+        }
+      }
     },
     {
       "question_id": "Q7",
-      "category": "counting",
-      "difficulty": "easy",
-      "question": "How many orange circles are present?",
-      "answer": "3"
+      "category": "color",
+      "difficulty": "medium",
+      "question": "What color is the largest circle?",
+      "answer": "orange",
+      "spec": {
+        "kind": "color_of",
+        "ref": {
+          "by": "extreme",
+          "type": "circle",
+          "extreme": "largest"
+        }
+      }
     },
     {
       "question_id": "Q8",
-      "category": "counting",
-      "difficulty": "easy",
-      "question": "How many orange squares are present?",
-      "answer": "1"
-    },
-    {
-      "question_id": "Q9",
-      "category": "counting",
-      "difficulty": "easy",
-      "question": "How many purple triangles are present?",
-      "answer": "1"
-    },
-    {
-      "question_id": "Q10",
-      "category": "counting",
-      "difficulty": "easy",
-      "question": "How many yellow triangles are present?",
-      "answer": "1"
-    },
-    {
-      "question_id": "Q11",
       "category": "color",
       "difficulty": "easy",
       "question": "What color is the square?",
-      "answer": "orange"
+      "answer": "orange",
+      "spec": {
+        "kind": "color_of",
+        "ref": {
+          "by": "type",
+          "type": "square"
+        }
+      }
     },
     {
-      "question_id": "Q12",
-      "category": "shape",
-      "difficulty": "easy",
-      "question": "What shape is the blue object?",
-      "answer": "triangle"
-    },
-    {
-      "question_id": "Q13",
+      "question_id": "Q9",
       "category": "shape",
       "difficulty": "easy",
       "question": "What shape is the purple object?",
-      "answer": "triangle"
+      "answer": "triangle",
+      "spec": {
+        "kind": "shape_of",
+        "ref": {
+          "by": "color",
+          "color": "purple"
+        }
+      }
+    },
+    {
+      "question_id": "Q10",
+      "category": "shape",
+      "difficulty": "medium",
+      "question": "What shape is the bottommost orange object?",
+      "answer": "circle",
+      "spec": {
+        "kind": "shape_of",
+        "ref": {
+          "by": "extreme",
+          "color": "orange",
+          "extreme": "bottommost"
+        }
+      }
+    },
+    {
+      "question_id": "Q11",
+      "category": "shape",
+      "difficulty": "medium",
+      "question": "What shape is the largest orange object?",
+      "answer": "square",
+      "spec": {
+        "kind": "shape_of",
+        "ref": {
+          "by": "extreme",
+          "color": "orange",
+          "extreme": "largest"
+        }
+      }
+    },
+    {
+      "question_id": "Q12",
+      "category": "size",
+      "difficulty": "medium",
+      "question": "Which is larger, the orange square or the yellow triangle? Answer with the color.",
+      "answer": "orange",
+      "spec": {
+        "kind": "size_cmp",
+        "a": {
+          "color": "orange",
+          "type": "square"
+        },
+        "b": {
+          "color": "yellow",
+          "type": "triangle"
+        },
+        "which": "larger"
+      }
+    },
+    {
+      "question_id": "Q13",
+      "category": "size",
+      "difficulty": "medium",
+      "question": "Which is larger, the orange square or the blue triangle? Answer with the color.",
+      "answer": "orange",
+      "spec": {
+        "kind": "size_cmp",
+        "a": {
+          "color": "orange",
+          "type": "square"
+        },
+        "b": {
+          "color": "blue",
+          "type": "triangle"
+        },
+        "which": "larger"
+      }
     },
     {
       "question_id": "Q14",
-      "category": "shape",
-      "difficulty": "easy",
-      "question": "What shape is the yellow object?",
-      "answer": "triangle"
+      "category": "size",
+      "difficulty": "medium",
+      "question": "Which is smaller, the orange square or the yellow triangle? Answer with the color.",
+      "answer": "yellow",
+      "spec": {
+        "kind": "size_cmp",
+        "a": {
+          "color": "orange",
+          "type": "square"
+        },
+        "b": {
+          "color": "yellow",
+          "type": "triangle"
+        },
+        "which": "smaller"
+      }
     },
     {
       "question_id": "Q15",
       "category": "spatial",
       "difficulty": "medium",
-      "question": "What shape is on the left?",
-      "answer": "square"
+      "question": "What shape is on the right?",
+      "answer": "triangle",
+      "spec": {
+        "kind": "position",
+        "axis": "right",
+        "ask": "shape"
+      }
     },
     {
       "question_id": "Q16",
       "category": "spatial",
       "difficulty": "medium",
-      "question": "What color is the object on the left?",
-      "answer": "orange"
+      "question": "What shape is on the left?",
+      "answer": "square",
+      "spec": {
+        "kind": "position",
+        "axis": "left",
+        "ask": "shape"
+      }
     },
     {
       "question_id": "Q17",
       "category": "spatial",
-      "difficulty": "medium",
-      "question": "What shape is on the right?",
-      "answer": "triangle"
+      "difficulty": "hard",
+      "question": "Is the orange square to the left of the blue triangle?",
+      "answer": "yes",
+      "spec": {
+        "kind": "relation",
+        "rel": "left_of",
+        "a": {
+          "color": "orange",
+          "type": "square"
+        },
+        "b": {
+          "color": "blue",
+          "type": "triangle"
+        }
+      }
     },
     {
       "question_id": "Q18",
       "category": "spatial",
-      "difficulty": "medium",
-      "question": "What shape is at the top?",
-      "answer": "circle"
+      "difficulty": "hard",
+      "question": "Is the yellow triangle above the orange square?",
+      "answer": "no",
+      "spec": {
+        "kind": "relation",
+        "rel": "above",
+        "a": {
+          "color": "yellow",
+          "type": "triangle"
+        },
+        "b": {
+          "color": "orange",
+          "type": "square"
+        }
+      }
     },
     {
       "question_id": "Q19",
-      "category": "spatial",
-      "difficulty": "medium",
-      "question": "What shape is at the bottom?",
-      "answer": "circle"
+      "category": "existence",
+      "difficulty": "hard",
+      "question": "Is there a orange square in the image?",
+      "answer": "yes",
+      "spec": {
+        "kind": "exists",
+        "color": "orange",
+        "type": "square"
+      }
     },
     {
       "question_id": "Q20",
-      "category": "logical",
+      "category": "existence",
       "difficulty": "hard",
-      "question": "What shape is to the right of the orange square?",
-      "answer": "triangle"
+      "question": "Is there a orange circle in the image?",
+      "answer": "yes",
+      "spec": {
+        "kind": "exists",
+        "color": "orange",
+        "type": "circle"
+      }
     },
     {
       "question_id": "Q21",
-      "category": "logical",
+      "category": "existence",
       "difficulty": "hard",
-      "question": "What shape is to the right of the blue triangle?",
-      "answer": "circle"
+      "question": "Is there a red triangle in the image?",
+      "answer": "no",
+      "spec": {
+        "kind": "exists",
+        "color": "red",
+        "type": "triangle"
+      }
     },
     {
       "question_id": "Q22",
-      "category": "logical",
+      "category": "existence",
       "difficulty": "hard",
-      "question": "What shape is to the right of the purple triangle?",
-      "answer": "triangle"
-    },
-    {
-      "question_id": "Q23",
-      "category": "logical",
-      "difficulty": "hard",
-      "question": "Is there a red square in the image?",
-      "answer": "no"
+      "question": "Is there a blue circle in the image?",
+      "answer": "no",
+      "spec": {
+        "kind": "exists",
+        "color": "blue",
+        "type": "circle"
+      }
     }
   ]
 }

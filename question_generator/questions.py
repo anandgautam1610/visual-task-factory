@@ -1,215 +1,254 @@
+"""Metadata -> unambiguous VQA questions.
+
+Run from the repository root (either form works):
+
+    python -m question_generator.questions
+    python question_generator/questions.py
+
+Every question is built from a ``spec`` (see ``specs.py``) and only kept when
+``solve(spec, metadata)`` yields a single well-defined answer. Sampling is
+seeded per scene, so the output is fully deterministic.
+"""
+
+from __future__ import annotations
+
+import itertools
 import json
-from collections import Counter
+import random
+import sys
+import zlib
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 
-from validation import validate_and_clean_questions
+if __package__ in (None, ""):  # `python question_generator/questions.py`
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from image_generator.generator import COLORS, SHAPES
+from question_generator.specs import (
+    CATEGORY_OF_KIND,
+    EXTREMES,
+    POSITION_AXES,
+    Spec,
+    difficulty_of,
+    objects_of,
+    render,
+    solve,
+)
+from question_generator.validation import (
+    validate_and_clean_questions,
+    validate_question_payload,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# Per-scene quotas (upper bounds; a scene may offer fewer valid candidates).
+QUOTA = {
+    "count_types": 2,
+    "count_combos": 2,
+    "color": 3,
+    "shape": 3,
+    "size": 3,
+    "position": 2,
+    "relation": 2,
+    "exists_yes": 2,
+    "exists_no": 2,
+}
 
 
-def _unique_objects_by_color(objects: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
-    counts = Counter(obj["color"].lower() for obj in objects)
-    return {obj["color"].lower(): obj for obj in objects if counts[obj["color"].lower()] == 1}
+def _scene_rng(meta: dict[str, Any]) -> random.Random:
+    seed = meta.get("seed")
+    if seed is None:
+        seed = zlib.crc32(str(meta["image_id"]).encode("utf-8"))
+    return random.Random(int(seed) * 7919 + 13)
 
 
-def _unique_objects_by_type(objects: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
-    counts = Counter(obj["type"].lower() for obj in objects)
-    return {obj["type"].lower(): obj for obj in objects if counts[obj["type"].lower()] == 1}
+def _solvable(specs: list[Spec], meta: dict[str, Any]) -> list[Spec]:
+    return [s for s in specs if solve(s, meta) is not None]
 
 
-def generate_questions_from_metadata(metadata: Dict[str, Any]) -> Dict[str, Any]:
-    objects: List[Dict[str, Any]] = metadata.get("objects", [])
+def _pair(obj: dict[str, Any]) -> dict[str, str]:
+    return {"color": str(obj["color"]).lower(), "type": str(obj["type"]).lower()}
+
+
+def _unique_pair_objects(objs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    counts: dict[tuple[str, str], int] = {}
+    for o in objs:
+        key = (str(o["color"]).lower(), str(o["type"]).lower())
+        counts[key] = counts.get(key, 0) + 1
+    return [o for o in objs if counts[(str(o["color"]).lower(), str(o["type"]).lower())] == 1]
+
+
+# ---------------------------------------------------------------------------
+# candidate enumeration (deterministic order)
+# ---------------------------------------------------------------------------
+
+
+def color_candidates(meta: dict[str, Any]) -> list[Spec]:
+    specs: list[Spec] = []
+    for shape in SHAPES:
+        specs.append({"kind": "color_of", "ref": {"by": "type", "type": shape}})
+        for extreme in EXTREMES:
+            specs.append({"kind": "color_of", "ref": {"by": "extreme", "type": shape, "extreme": extreme}})
+    return _solvable(specs, meta)
+
+
+def shape_candidates(meta: dict[str, Any]) -> list[Spec]:
+    specs: list[Spec] = []
+    for color in COLORS:
+        specs.append({"kind": "shape_of", "ref": {"by": "color", "color": color}})
+        for extreme in EXTREMES:
+            specs.append({"kind": "shape_of", "ref": {"by": "extreme", "color": color, "extreme": extreme}})
+    return _solvable(specs, meta)
+
+
+def size_candidates(meta: dict[str, Any]) -> list[Spec]:
+    uniq = _unique_pair_objects(objects_of(meta))
+    specs: list[Spec] = []
+    for a, b in itertools.combinations(uniq, 2):
+        for which in ("larger", "smaller"):
+            specs.append({"kind": "size_cmp", "a": _pair(a), "b": _pair(b), "which": which})
+    return _solvable(specs, meta)
+
+
+def position_candidates(meta: dict[str, Any]) -> list[Spec]:
+    specs = [
+        {"kind": "position", "axis": axis, "ask": ask}
+        for axis in POSITION_AXES
+        for ask in ("shape", "color")
+    ]
+    return _solvable(specs, meta)
+
+
+def relation_candidates(meta: dict[str, Any]) -> list[Spec]:
+    uniq = _unique_pair_objects(objects_of(meta))
+    specs: list[Spec] = []
+    for a, b in itertools.combinations(uniq, 2):
+        for rel in ("left_of", "above"):
+            specs.append({"kind": "relation", "rel": rel, "a": _pair(a), "b": _pair(b)})
+    return _solvable(specs, meta)
+
+
+def existence_candidates(meta: dict[str, Any]) -> tuple[list[Spec], list[Spec]]:
+    present = {(str(o["color"]).lower(), str(o["type"]).lower()) for o in objects_of(meta)}
+    yes, no = [], []
+    for color in COLORS:
+        for shape in SHAPES:
+            spec = {"kind": "exists", "color": color, "type": shape}
+            (yes if (color, shape) in present else no).append(spec)
+    return yes, no
+
+
+# ---------------------------------------------------------------------------
+# sampling
+# ---------------------------------------------------------------------------
+
+
+def _sample(rng: random.Random, items: list[Any], k: int) -> list[Any]:
+    return rng.sample(items, min(k, len(items)))
+
+
+def _orient_relation(spec: Spec, target: str, meta: dict[str, Any]) -> Spec:
+    """Swap the two anchors when needed so the answer equals ``target`` (yes/no)."""
+    if solve(spec, meta) == target:
+        return spec
+    return {**spec, "a": spec["b"], "b": spec["a"]}
+
+
+def build_specs(meta: dict[str, Any]) -> list[Spec]:
+    objs = objects_of(meta)
+    if not objs:
+        return []
+    rng = _scene_rng(meta)
+    specs: list[Spec] = [{"kind": "count_total"}]
+
+    # counting: shape-type counts (zero is a valid, meaningful answer) + present colour/shape combos
+    type_specs = [{"kind": "count_type", "type": s} for s in SHAPES]
+    specs += _sample(rng, type_specs, QUOTA["count_types"])
+    present_combos = sorted({(str(o["color"]).lower(), str(o["type"]).lower()) for o in objs})
+    combo_specs = [{"kind": "count_combo", "color": c, "type": t} for c, t in present_combos]
+    specs += _sample(rng, combo_specs, QUOTA["count_combos"])
+
+    specs += _sample(rng, color_candidates(meta), QUOTA["color"])
+    specs += _sample(rng, shape_candidates(meta), QUOTA["shape"])
+    specs += _sample(rng, size_candidates(meta), QUOTA["size"])
+    specs += _sample(rng, position_candidates(meta), QUOTA["position"])
+
+    # relations: alternate yes/no targets so answers are balanced
+    chosen = _sample(rng, relation_candidates(meta), QUOTA["relation"])
+    first_target = "yes" if rng.random() < 0.5 else "no"
+    other = "no" if first_target == "yes" else "yes"
+    for i, spec in enumerate(chosen):
+        specs.append(_orient_relation(spec, first_target if i % 2 == 0 else other, meta))
+
+    # existence: equal numbers of present (yes) and absent (no) combinations
+    yes_c, no_c = existence_candidates(meta)
+    n = min(QUOTA["exists_yes"], QUOTA["exists_no"], len(yes_c), len(no_c))
+    specs += _sample(rng, yes_c, n) + _sample(rng, no_c, n)
+    return specs
+
+
+def generate_questions_from_metadata(metadata: dict[str, Any]) -> dict[str, Any]:
     image_id: str = metadata["image_id"]
     image_path: str = metadata["image_path"]
-    raw_questions: List[Dict[str, Any]] = []
 
-    if not objects:
-        return validate_and_clean_questions(image_id, image_path, [])
-
-    # 1. COUNTING (easy)
-    raw_questions.append({
-        "category": "counting",
-        "difficulty": "easy",
-        "question": "How many shapes are in the image?",
-        "answer": str(len(objects)),
-    })
-
-    type_counts = Counter(obj["type"].lower() for obj in objects)
-    for shape_type, count in sorted(type_counts.items()):
-        plural = f"{shape_type}s" if count != 1 else shape_type
-        verb = "are" if count != 1 else "is"
-        raw_questions.append({
-            "category": "counting",
-            "difficulty": "easy",
-            "question": f"How many {shape_type}s are present?",
-            "answer": str(count),
-        })
-
-    combo_counts = Counter((obj["color"].lower(), obj["type"].lower()) for obj in objects)
-    for (color, shape_type), count in sorted(combo_counts.items()):
-        raw_questions.append({
-            "category": "counting",
-            "difficulty": "easy",
-            "question": f"How many {color} {shape_type}s are present?",
-            "answer": str(count),
-        })
-
-    # 2. COLOR & SHAPE IDENTIFICATION (easy - only when unambiguous)
-    unique_by_type = _unique_objects_by_type(objects)
-    for shape_type, obj in sorted(unique_by_type.items()):
-        raw_questions.append({
-            "category": "color",
-            "difficulty": "easy",
-            "question": f"What color is the {shape_type}?",
-            "answer": obj["color"].lower(),
-        })
-
-    unique_by_color = _unique_objects_by_color(objects)
-    for color, obj in sorted(unique_by_color.items()):
-        raw_questions.append({
-            "category": "shape",
-            "difficulty": "easy",
-            "question": f"What shape is the {color} object?",
-            "answer": obj["type"].lower(),
-        })
-
-    # 3. SIZE COMPARISON (medium - only if strict largest/smallest exists)
-    if len(objects) >= 2:
-        sorted_by_size = sorted(objects, key=lambda o: o["size"])
-        smallest, second_smallest = sorted_by_size[0], sorted_by_size[1]
-        largest, second_largest = sorted_by_size[-1], sorted_by_size[-2]
-
-        # Only ask if the largest object has a unique shape name and strictly largest size
-        if largest["size"] > second_largest["size"] and type_counts[largest["type"].lower()] == 1:
-            raw_questions.append({
-                "category": "size",
-                "difficulty": "medium",
-                "question": "Which object is larger?",
-                "answer": largest["type"].lower(),
-            })
-
-        if smallest["size"] < second_smallest["size"] and type_counts[smallest["type"].lower()] == 1:
-            raw_questions.append({
-                "category": "size",
-                "difficulty": "medium",
-                "question": "Which object is smaller?",
-                "answer": smallest["type"].lower(),
-            })
-
-    # 4. SPATIAL RELATIONS (medium)
-    if len(objects) >= 2:
-        # Leftmost / Rightmost based on center X coordinate
-        sorted_x = sorted(objects, key=lambda o: o["center"][0])
-        leftmost, next_left = sorted_x[0], sorted_x[1]
-        rightmost, prev_right = sorted_x[-1], sorted_x[-2]
-
-        if leftmost["center"][0] < next_left["center"][0] - 10:
-            raw_questions.append({
-                "category": "spatial",
-                "difficulty": "medium",
-                "question": "What shape is on the left?",
-                "answer": leftmost["type"].lower(),
-            })
-            raw_questions.append({
-                "category": "spatial",
-                "difficulty": "medium",
-                "question": "What color is the object on the left?",
-                "answer": leftmost["color"].lower(),
-            })
-
-        if rightmost["center"][0] > prev_right["center"][0] + 10:
-            raw_questions.append({
-                "category": "spatial",
-                "difficulty": "medium",
-                "question": "What shape is on the right?",
-                "answer": rightmost["type"].lower(),
-            })
-
-        # Topmost / Bottommost based on center Y coordinate (0 is top)
-        sorted_y = sorted(objects, key=lambda o: o["center"][1])
-        topmost, next_top = sorted_y[0], sorted_y[1]
-        bottommost, prev_bottom = sorted_y[-1], sorted_y[-2]
-
-        if topmost["center"][1] < next_top["center"][1] - 10:
-            raw_questions.append({
-                "category": "spatial",
-                "difficulty": "medium",
-                "question": "What shape is at the top?",
-                "answer": topmost["type"].lower(),
-            })
-
-        if bottommost["center"][1] > prev_bottom["center"][1] + 10:
-            raw_questions.append({
-                "category": "spatial",
-                "difficulty": "medium",
-                "question": "What shape is at the bottom?",
-                "answer": bottommost["type"].lower(),
-            })
-
-    # 5. LOGICAL QUERIES (hard)
-    if len(objects) >= 2:
-        sorted_x = sorted(objects, key=lambda o: o["center"][0])
-        for i in range(len(sorted_x) - 1):
-            left_obj = sorted_x[i]
-            right_obj = sorted_x[i + 1]
-            # Ensure anchor object is uniquely identifiable by color+type
-            if combo_counts[(left_obj["color"].lower(), left_obj["type"].lower())] == 1:
-                if right_obj["center"][0] > left_obj["center"][0] + 10:
-                    raw_questions.append({
-                        "category": "logical",
-                        "difficulty": "hard",
-                        "question": f"What shape is to the right of the {left_obj['color'].lower()} {left_obj['type'].lower()}?",
-                        "answer": right_obj["type"].lower(),
-                    })
-
-        # Negative existence check (hard)
-        all_colors = ["red", "blue", "green", "yellow"]
-        present_pairs = {(o["color"].lower(), o["type"].lower()) for o in objects}
-        for c in all_colors:
-            for s in type_counts.keys():
-                if (c, s) not in present_pairs:
-                    raw_questions.append({
-                        "category": "logical",
-                        "difficulty": "hard",
-                        "question": f"Is there a {c} {s} in the image?",
-                        "answer": "no",
-                    })
-                    break
-            else:
-                continue
-            break
-
-    return validate_and_clean_questions(image_id, image_path, raw_questions)
+    raw: list[dict[str, Any]] = []
+    for spec in build_specs(metadata):
+        answer = solve(spec, metadata)
+        if answer is None:  # defensive: candidates are pre-filtered
+            continue
+        raw.append(
+            {
+                "category": CATEGORY_OF_KIND[spec["kind"]],
+                "difficulty": difficulty_of(spec),
+                "question": render(spec),
+                "answer": answer,
+                "spec": spec,
+            }
+        )
+    return validate_and_clean_questions(image_id, image_path, raw)
 
 
 def process_all_metadata(
-    metadata_dir: str = "data/metadata",
-    output_dir: str = "data/questions",
-    skip_sample: bool = False,
+    metadata_dir: str | Path = ROOT / "data" / "metadata",
+    output_dir: str | Path = ROOT / "data" / "questions",
+    verbose: bool = True,
 ) -> None:
     meta_path = Path(metadata_dir)
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
-    json_files = sorted(meta_path.glob("*.json"))
+    json_files = sorted(meta_path.glob("IMG_*.json"))
     if not json_files:
         print(f"No metadata JSON files found in {metadata_dir}")
         return
 
+    scene_ids = set()
     for file_path in json_files:
-        if skip_sample and file_path.name == "SAMPLE_01.json":
-            continue
+        metadata = json.loads(file_path.read_text(encoding="utf-8"))
+        qa = generate_questions_from_metadata(metadata)
 
-        with open(file_path, "r", encoding="utf-8") as f:
-            metadata = json.load(f)
+        problems = validate_question_payload(qa, metadata)
+        if problems:
+            raise RuntimeError(f"Generated questions failed validation for {file_path.name}: {problems[:3]}")
 
-        qa_dataset = generate_questions_from_metadata(metadata)
-        target_file = out_path / f"{metadata['image_id']}.json"
+        scene_ids.add(metadata["image_id"])
+        with open(out_path / f"{metadata['image_id']}.json", "w", newline="\n", encoding="utf-8") as fh:
+            json.dump(qa, fh, indent=2)
+            fh.write("\n")
+        if verbose:
+            print(f"Generated {len(qa['questions'])} questions -> {out_path / (metadata['image_id'] + '.json')}")
 
-        with open(target_file, "w", encoding="utf-8") as f:
-            json.dump(qa_dataset, f, indent=2)
+    # Remove question files for scenes that no longer exist (e.g. the old SAMPLE_01).
+    for stale in sorted(out_path.glob("*.json")):
+        if stale.stem not in scene_ids:
+            stale.unlink()
+            if verbose:
+                print(f"Removed stale question file: {stale.name}")
 
-        print(f"Generated {len(qa_dataset['questions'])} questions -> {target_file}")
+
+def main() -> None:
+    process_all_metadata()
 
 
 if __name__ == "__main__":
-    process_all_metadata()
+    main()

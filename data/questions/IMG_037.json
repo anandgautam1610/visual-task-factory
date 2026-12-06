@@ -7,91 +7,292 @@
       "category": "counting",
       "difficulty": "easy",
       "question": "How many shapes are in the image?",
-      "answer": "3"
+      "answer": "3",
+      "spec": {
+        "kind": "count_total"
+      }
     },
     {
       "question_id": "Q2",
       "category": "counting",
       "difficulty": "easy",
-      "question": "How many circles are present?",
-      "answer": "2"
+      "question": "How many triangles are present?",
+      "answer": "0",
+      "spec": {
+        "kind": "count_type",
+        "type": "triangle"
+      }
     },
     {
       "question_id": "Q3",
       "category": "counting",
       "difficulty": "easy",
-      "question": "How many squares are present?",
-      "answer": "1"
+      "question": "How many circles are present?",
+      "answer": "2",
+      "spec": {
+        "kind": "count_type",
+        "type": "circle"
+      }
     },
     {
       "question_id": "Q4",
       "category": "counting",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "question": "How many green circles are present?",
-      "answer": "1"
+      "answer": "1",
+      "spec": {
+        "kind": "count_combo",
+        "color": "green",
+        "type": "circle"
+      }
     },
     {
       "question_id": "Q5",
       "category": "counting",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "question": "How many green squares are present?",
-      "answer": "1"
+      "answer": "1",
+      "spec": {
+        "kind": "count_combo",
+        "color": "green",
+        "type": "square"
+      }
     },
     {
       "question_id": "Q6",
-      "category": "counting",
-      "difficulty": "easy",
-      "question": "How many purple circles are present?",
-      "answer": "1"
+      "category": "color",
+      "difficulty": "medium",
+      "question": "What color is the bottommost circle?",
+      "answer": "purple",
+      "spec": {
+        "kind": "color_of",
+        "ref": {
+          "by": "extreme",
+          "type": "circle",
+          "extreme": "bottommost"
+        }
+      }
     },
     {
       "question_id": "Q7",
       "category": "color",
-      "difficulty": "easy",
-      "question": "What color is the square?",
-      "answer": "green"
+      "difficulty": "medium",
+      "question": "What color is the largest circle?",
+      "answer": "purple",
+      "spec": {
+        "kind": "color_of",
+        "ref": {
+          "by": "extreme",
+          "type": "circle",
+          "extreme": "largest"
+        }
+      }
     },
     {
       "question_id": "Q8",
-      "category": "shape",
+      "category": "color",
       "difficulty": "easy",
-      "question": "What shape is the purple object?",
-      "answer": "circle"
+      "question": "What color is the square?",
+      "answer": "green",
+      "spec": {
+        "kind": "color_of",
+        "ref": {
+          "by": "type",
+          "type": "square"
+        }
+      }
     },
     {
       "question_id": "Q9",
-      "category": "spatial",
-      "difficulty": "medium",
-      "question": "What shape is on the right?",
-      "answer": "circle"
+      "category": "shape",
+      "difficulty": "easy",
+      "question": "What shape is the purple object?",
+      "answer": "circle",
+      "spec": {
+        "kind": "shape_of",
+        "ref": {
+          "by": "color",
+          "color": "purple"
+        }
+      }
     },
     {
       "question_id": "Q10",
-      "category": "spatial",
+      "category": "shape",
       "difficulty": "medium",
-      "question": "What shape is at the top?",
-      "answer": "circle"
+      "question": "What shape is the largest green object?",
+      "answer": "square",
+      "spec": {
+        "kind": "shape_of",
+        "ref": {
+          "by": "extreme",
+          "color": "green",
+          "extreme": "largest"
+        }
+      }
     },
     {
       "question_id": "Q11",
-      "category": "spatial",
+      "category": "shape",
       "difficulty": "medium",
-      "question": "What shape is at the bottom?",
-      "answer": "square"
+      "question": "What shape is the smallest green object?",
+      "answer": "circle",
+      "spec": {
+        "kind": "shape_of",
+        "ref": {
+          "by": "extreme",
+          "color": "green",
+          "extreme": "smallest"
+        }
+      }
     },
     {
       "question_id": "Q12",
-      "category": "logical",
-      "difficulty": "hard",
-      "question": "What shape is to the right of the green circle?",
-      "answer": "circle"
+      "category": "size",
+      "difficulty": "medium",
+      "question": "Which is smaller, the purple circle or the green circle? Answer with the color.",
+      "answer": "green",
+      "spec": {
+        "kind": "size_cmp",
+        "a": {
+          "color": "purple",
+          "type": "circle"
+        },
+        "b": {
+          "color": "green",
+          "type": "circle"
+        },
+        "which": "smaller"
+      }
     },
     {
       "question_id": "Q13",
-      "category": "logical",
+      "category": "size",
+      "difficulty": "medium",
+      "question": "Which is larger, the purple circle or the green circle? Answer with the color.",
+      "answer": "purple",
+      "spec": {
+        "kind": "size_cmp",
+        "a": {
+          "color": "purple",
+          "type": "circle"
+        },
+        "b": {
+          "color": "green",
+          "type": "circle"
+        },
+        "which": "larger"
+      }
+    },
+    {
+      "question_id": "Q14",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What color is the object at the top?",
+      "answer": "green",
+      "spec": {
+        "kind": "position",
+        "axis": "top",
+        "ask": "color"
+      }
+    },
+    {
+      "question_id": "Q15",
+      "category": "spatial",
+      "difficulty": "medium",
+      "question": "What shape is at the top?",
+      "answer": "circle",
+      "spec": {
+        "kind": "position",
+        "axis": "top",
+        "ask": "shape"
+      }
+    },
+    {
+      "question_id": "Q16",
+      "category": "spatial",
       "difficulty": "hard",
-      "question": "Is there a red square in the image?",
-      "answer": "no"
+      "question": "Is the green circle to the left of the purple circle?",
+      "answer": "yes",
+      "spec": {
+        "kind": "relation",
+        "rel": "left_of",
+        "a": {
+          "color": "green",
+          "type": "circle"
+        },
+        "b": {
+          "color": "purple",
+          "type": "circle"
+        }
+      }
+    },
+    {
+      "question_id": "Q17",
+      "category": "spatial",
+      "difficulty": "hard",
+      "question": "Is the purple circle to the left of the green square?",
+      "answer": "no",
+      "spec": {
+        "kind": "relation",
+        "rel": "left_of",
+        "a": {
+          "color": "purple",
+          "type": "circle"
+        },
+        "b": {
+          "color": "green",
+          "type": "square"
+        }
+      }
+    },
+    {
+      "question_id": "Q18",
+      "category": "existence",
+      "difficulty": "hard",
+      "question": "Is there a purple circle in the image?",
+      "answer": "yes",
+      "spec": {
+        "kind": "exists",
+        "color": "purple",
+        "type": "circle"
+      }
+    },
+    {
+      "question_id": "Q19",
+      "category": "existence",
+      "difficulty": "hard",
+      "question": "Is there a green circle in the image?",
+      "answer": "yes",
+      "spec": {
+        "kind": "exists",
+        "color": "green",
+        "type": "circle"
+      }
+    },
+    {
+      "question_id": "Q20",
+      "category": "existence",
+      "difficulty": "hard",
+      "question": "Is there a orange triangle in the image?",
+      "answer": "no",
+      "spec": {
+        "kind": "exists",
+        "color": "orange",
+        "type": "triangle"
+      }
+    },
+    {
+      "question_id": "Q21",
+      "category": "existence",
+      "difficulty": "hard",
+      "question": "Is there a green triangle in the image?",
+      "answer": "no",
+      "spec": {
+        "kind": "exists",
+        "color": "green",
+        "type": "triangle"
+      }
     }
   ]
 }
