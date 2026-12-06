@@ -17,14 +17,18 @@ import logging
 import sys
 from pathlib import Path
 
+ROOT_DIR = Path(__file__).resolve().parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
 from evaluation.evaluator import run_evaluation, summarize_results
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run the Visual Task Factory VQA evaluation pipeline.")
-    parser.add_argument("--questions-dir", type=Path, default=Path("data/questions"), help="Question JSON directory.")
-    parser.add_argument("--images-dir", type=Path, default=Path("data/images"), help="Scene image directory.")
-    parser.add_argument("--results-dir", type=Path, default=Path("data/results"), help="Where the CSV and summary JSON are written.")
+    parser.add_argument("--questions-dir", type=Path, default=ROOT_DIR / "data" / "questions", help="Question JSON directory.")
+    parser.add_argument("--images-dir", type=Path, default=ROOT_DIR / "data" / "images", help="Scene image directory.")
+    parser.add_argument("--results-dir", type=Path, default=ROOT_DIR / "data" / "results", help="Where the CSV and summary JSON are written.")
     parser.add_argument("--provider", choices=("auto", "groq", "openrouter", "gemini"), default="auto",
                         help="Backend to use (auto: Groq if GROQ_API_KEY is set, else OpenRouter, else Gemini).")
     parser.add_argument("--models", type=str, default="",

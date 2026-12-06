@@ -213,17 +213,38 @@ def _finish_batch(content: str | None, error: str) -> BatchResult:
 # ---------------------------------------------------------------------------
 
 
-def _parse_comma_keys(env_var: str, api_key: str | None = None) -> list[str]:
-    """Load one or more comma-separated API keys from the environment / .env."""
+def get_secret(env_var: str, default: str = "") -> str:
+    """Read a secret from environment / .env first, falling back safely to st.secrets."""
     load_dotenv()
-    raw = api_key if api_key is not None else os.getenv(env_var, "")
+    value = os.getenv(env_var, "").strip()
+    if value:
+        return value
+    try:
+        import streamlit as st
+
+        secret_val = st.secrets.get(env_var, "")
+        if secret_val is not None:
+            resolved = str(secret_val).strip()
+            if resolved:
+                return resolved
+    except Exception:  # noqa: BLE001 - streamlit not active or no secrets.toml
+        pass
+    return default
+
+
+def _parse_comma_keys(env_var: str, api_key: str | None = None) -> list[str]:
+    """Load one or more comma-separated API keys from env/.env or st.secrets."""
+    raw = api_key if api_key is not None else get_secret(env_var, "")
     keys: list[str] = []
     for part in raw.split(","):
         cleaned = part.strip()
         if cleaned and cleaned not in keys:
             keys.append(cleaned)
     if not keys:
-        raise ValueError(f"{env_var} is not set. Add {env_var}=your_key (or key1,key2) to .env.")
+        raise ValueError(
+            f"{env_var} is not set. Add {env_var} in Streamlit Secrets (for cloud deployment) "
+            "or in your local .env file."
+        )
     return keys
 
 

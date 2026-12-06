@@ -6,6 +6,7 @@ import html
 import io
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -28,8 +29,10 @@ from evaluation.taxonomy import (  # noqa: E402
     scene_attributes,
     wilson_interval,
 )
-RESULTS_CSV_PATH = ROOT_DIR / "data" / "results" / "evaluation_results.csv"
-SUMMARY_JSON_PATH = ROOT_DIR / "data" / "results" / "summary_metrics.json"
+RESULTS_DIR = ROOT_DIR / "data" / "results"
+RESULTS_ARCHIVE_DIR = ROOT_DIR / "data" / "results_archive"
+RESULTS_CSV_PATH = RESULTS_DIR / "evaluation_results.csv"
+SUMMARY_JSON_PATH = RESULTS_DIR / "summary_metrics.json"
 QUESTIONS_DIR = ROOT_DIR / "data" / "questions"
 IMAGES_DIR = ROOT_DIR / "data" / "images"
 METADATA_DIR = ROOT_DIR / "data" / "metadata"
@@ -428,11 +431,65 @@ def build_hard_negatives_jsonl(failed_df: pd.DataFrame) -> str:
     return "\n".join(lines) + ("\n" if lines else "")
 
 
+def resolve_results_paths() -> tuple[Path | None, Path | None, bool, str]:
+    """Return (csv_path, summary_path, is_archived, archive_label).
+
+    Prefers live results in data/results/evaluation_results.csv, falling back to
+    the latest archived CSV under data/results_archive/ on fresh deployments.
+    """
+    if RESULTS_CSV_PATH.is_file() and RESULTS_CSV_PATH.stat().st_size > 0:
+        summary_path = SUMMARY_JSON_PATH if SUMMARY_JSON_PATH.is_file() else None
+        return RESULTS_CSV_PATH, summary_path, False, ""
+
+    if RESULTS_ARCHIVE_DIR.is_dir():
+        archived_csvs = sorted(
+            (
+                p
+                for p in RESULTS_ARCHIVE_DIR.glob("**/evaluation_results.csv")
+                if p.is_file() and p.stat().st_size > 0
+            ),
+            key=lambda p: (p.parent.name, p.stat().st_mtime),
+            reverse=True,
+        )
+        if archived_csvs:
+            arch_csv = archived_csvs[0]
+            arch_summary = arch_csv.parent / "summary_metrics.json"
+            label = arch_csv.parent.relative_to(RESULTS_ARCHIVE_DIR).as_posix()
+            return arch_csv, arch_summary if arch_summary.is_file() else None, True, label
+
+    return None, None, False, ""
+
+
+def _build_subprocess_env() -> dict[str, str]:
+    """Pass environment variables plus any Streamlit Cloud st.secrets keys to run_eval.py."""
+    env = os.environ.copy()
+    for key in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY"):
+        if env.get(key, "").strip():
+            continue
+        try:
+            secret_val = st.secrets.get(key, "")
+            if secret_val is not None and str(secret_val).strip():
+                env[key] = str(secret_val).strip()
+        except Exception:  # noqa: BLE001 - no secrets.toml in local runs
+            pass
+    return env
+
+
 def run_live_evaluation() -> tuple[bool, str]:
     """Execute run_eval.py via subprocess only when explicitly triggered by the user."""
     result = subprocess.run(
-        [sys.executable, str(ROOT_DIR / "run_eval.py")],
+        [
+            sys.executable,
+            str(ROOT_DIR / "run_eval.py"),
+            "--questions-dir",
+            str(QUESTIONS_DIR),
+            "--images-dir",
+            str(IMAGES_DIR),
+            "--results-dir",
+            str(RESULTS_DIR),
+        ],
         cwd=str(ROOT_DIR),
+        env=_build_subprocess_env(),
         capture_output=True,
         text=True,
         check=False,
@@ -553,19 +610,32 @@ def _render_benchmark_tab(
     model_color_map: dict[str, str],
     df: pd.DataFrame,
     summary: dict[str, Any],
+    results_csv_path: Path | None = None,
+    is_archived: bool = False,
+    archive_label: str = "",
 ) -> None:
     """Render Tab 1: AI Evaluation Benchmark."""
-    if not RESULTS_CSV_PATH.exists():
+    if results_csv_path is None:
         st.info(
-            "No evaluation results found yet at `data/results/evaluation_results.csv`. "
-            "Add your `GEMINI_API_KEY` to `.env` and click **Run Live Evaluation** in the sidebar."
+            "No evaluation results found yet at `data/results/evaluation_results.csv` "
+            "or `data/results_archive/`. Add your `GEMINI_API_KEY` (or `GROQ_API_KEY` / "
+            "`OPENROUTER_API_KEY`) in Streamlit Secrets (for cloud deployment) or `.env` "
+            "(for local runs) and click **Run Live Evaluation** in the sidebar."
         )
         return
 
+    if is_archived:
+        st.info(
+            f"Showing precomputed archived benchmark results from "
+            f"`data/results_archive/{archive_label}` because no live `data/results/evaluation_results.csv` "
+            "exists yet. Add your API key in Streamlit Secrets or `.env` and click **Run Live Evaluation** "
+            "in the sidebar to generate fresh live results."
+        )
+
     if df.empty:
         st.info(
-            "`data/results/evaluation_results.csv` has no rows. Run "
-            "`python run_eval.py --provider <gemini|groq|openrouter> --models <ids>` first."
+            f"`{results_csv_path.relative_to(ROOT_DIR).as_posix()}` has no rows. Add your `GEMINI_API_KEY` "
+            "in Streamlit Secrets or `.env` and click **Run Live Evaluation** in the sidebar."
         )
         return
 
@@ -1053,8 +1123,9 @@ def main() -> None:
         "Compare vision-language model accuracy, inspect spatial failures, and explore all generated visual reasoning scenes offline."
     )
 
-    df = load_results(str(RESULTS_CSV_PATH)) if RESULTS_CSV_PATH.exists() else pd.DataFrame()
-    summary = load_summary(str(SUMMARY_JSON_PATH))
+    results_csv_path, summary_json_path, is_archived, archive_label = resolve_results_paths()
+    df = load_results(str(results_csv_path)) if results_csv_path is not None else pd.DataFrame()
+    summary = load_summary(str(summary_json_path)) if summary_json_path is not None else {}
 
     all_models: list[str] = []
     all_categories: list[str] = []
@@ -1129,6 +1200,9 @@ def main() -> None:
             model_color_map=model_color_map,
             df=df,
             summary=summary,
+            results_csv_path=results_csv_path,
+            is_archived=is_archived,
+            archive_label=archive_label,
         )
 
     with explorer_tab:

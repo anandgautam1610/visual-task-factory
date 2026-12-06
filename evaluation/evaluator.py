@@ -46,10 +46,16 @@ from evaluation.model_api import (
     discover_openrouter_models,
     discover_working_models,
     encode_png,
+    get_secret,
     run_config,
 )
 
 logger = logging.getLogger(__name__)
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_QUESTIONS_DIR = ROOT_DIR / "data" / "questions"
+DEFAULT_IMAGES_DIR = ROOT_DIR / "data" / "images"
+DEFAULT_RESULTS_DIR = ROOT_DIR / "data" / "results"
 
 CSV_COLUMNS: list[str] = [
     "model", "image_id", "image_path", "question_id", "question", "category", "difficulty",
@@ -67,8 +73,8 @@ Key = tuple[str, str, str]  # (image_id, question_id, model)
 
 
 def ensure_sample_data(
-    questions_dir: Path = Path("data/questions"),
-    images_dir: Path = Path("data/images"),
+    questions_dir: Path = DEFAULT_QUESTIONS_DIR,
+    images_dir: Path = DEFAULT_IMAGES_DIR,
 ) -> bool:
     """Create a tiny 2-question demo scene ONLY when ``questions_dir`` has no JSON files."""
     if questions_dir.exists() and any(questions_dir.glob("*.json")):
@@ -106,6 +112,7 @@ def resolve_image_path(image_id: str, raw_image_path: str | None, images_dir: Pa
         explicit = Path(raw_image_path)
         candidates.append(explicit)
         if not explicit.is_absolute():
+            candidates.append(ROOT_DIR / explicit)
             candidates.append(images_dir.parent / explicit)
         candidates.append(images_dir / explicit.name)
     for ext in IMAGE_EXTENSIONS:
@@ -177,7 +184,10 @@ def _extract_records_from_payload(payload: Any, source_file: Path) -> list[dict[
     raise ValueError(f"Unsupported question JSON schema in {source_file}")
 
 
-def load_question_records(questions_dir: Path, images_dir: Path = Path("data/images")) -> list[dict[str, Any]]:
+def load_question_records(
+    questions_dir: Path = DEFAULT_QUESTIONS_DIR,
+    images_dir: Path = DEFAULT_IMAGES_DIR,
+) -> list[dict[str, Any]]:
     """Load and validate all ``.json`` question files from ``questions_dir``."""
     records: list[dict[str, Any]] = []
     for file_path in sorted(questions_dir.glob("*.json")):
@@ -288,10 +298,9 @@ def _resolve_provider(provider: str) -> str:
     normalized = provider.strip().lower()
     if normalized != "auto":
         return normalized
-    load_dotenv()
-    if os.getenv("GROQ_API_KEY", "").strip():
+    if get_secret("GROQ_API_KEY"):
         return "groq"
-    if os.getenv("OPENROUTER_API_KEY", "").strip():
+    if get_secret("OPENROUTER_API_KEY"):
         return "openrouter"
     return "gemini"
 
@@ -372,9 +381,9 @@ def _rows_from_batch(model: str, record: dict[str, Any], questions: Sequence[dic
 
 
 def run_evaluation(
-    questions_dir: Path = Path("data/questions"),
-    images_dir: Path = Path("data/images"),
-    results_dir: Path = Path("data/results"),
+    questions_dir: Path = DEFAULT_QUESTIONS_DIR,
+    images_dir: Path = DEFAULT_IMAGES_DIR,
+    results_dir: Path = DEFAULT_RESULTS_DIR,
     models: Sequence[str] | None = None,
     provider: str = "auto",
     delay_seconds: float = 1.5,

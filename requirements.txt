@@ -1,9 +1,9 @@
-# Runtime dependencies, pinned to the versions the test suite was run with.
-Pillow==13.0.0
-numpy==2.5.5
-pandas==3.1.2
-plotly==7.2.0
-streamlit==1.68.0
-requests==2.34.2
-python-dotenv==1.2.4
-google-genai==3.7.0
+# Core runtime dependencies for Visual Task Factory dashboard and evaluation pipeline.
+Pillow>=10.0.0
+numpy>=1.26.0
+pandas>=2.2.0
+plotly>=5.20.0
+streamlit>=1.35.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+google-genai>=1.0.0
